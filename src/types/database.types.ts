@@ -207,6 +207,112 @@ export type Database = {
           },
         ];
       };
+      gear_setups: {
+        Row: {
+          id: string;
+          profile_id: string;
+          sport: string;
+          name: string;
+          status: "active" | "backup" | "archived";
+          weight_grams: number | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          sport?: string;
+          name?: string;
+          status?: "active" | "backup" | "archived";
+          weight_grams?: number | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          sport?: string;
+          name?: string;
+          status?: "active" | "backup" | "archived";
+          weight_grams?: number | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "gear_setups_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      gear_components: {
+        Row: {
+          id: string;
+          setup_id: string;
+          slot: "blade" | "forehand" | "backhand" | string;
+          name: string;
+          speed_category: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness: string | null;
+          color: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at: string;
+          play_time_seconds: number;
+          unmounted_at: string | null;
+          unmount_reason: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          setup_id: string;
+          slot: "blade" | "forehand" | "backhand" | string;
+          name?: string;
+          speed_category?: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type?: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type?: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness?: string | null;
+          color?: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at?: string;
+          play_time_seconds?: number;
+          unmounted_at?: string | null;
+          unmount_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          setup_id?: string;
+          slot?: "blade" | "forehand" | "backhand" | string;
+          name?: string;
+          speed_category?: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type?: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type?: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness?: string | null;
+          color?: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at?: string;
+          play_time_seconds?: number;
+          unmounted_at?: string | null;
+          unmount_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "gear_components_setup_id_fkey";
+            columns: ["setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

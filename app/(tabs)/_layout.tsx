@@ -1,7 +1,7 @@
 import { TextLogo } from "@/src/components/ui/text-logo";
 import { colors } from "@/src/lib/colors";
 import { router, Tabs } from "expo-router";
-import { Menu, Trophy, User, Wrench, Zap } from "lucide-react-native";
+import { Backpack, Menu, Trophy, User, Zap } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
 
@@ -15,7 +15,7 @@ const APP_TABS = [
   {
     name: "gear",
     labelKey: "navigation.gear",
-    Icon: User,
+    Icon: Backpack,
   },
   { name: "profile", labelKey: "navigation.profile", Icon: User },
 ] as const;
@@ -67,14 +67,6 @@ export default function TabsLayout() {
           }}
         />
       ))}
-      <Tabs.Screen
-        name="gear-draft"
-        options={{
-          tabBarLabel: "Chantier",
-          tabBarIcon: ({ color, size }) => <Wrench color={color} size={size} />,
-          headerRight: settingsIcon,
-        }}
-      />
     </Tabs>
   );
 }

@@ -1,0 +1,111 @@
+import type {
+  GearSetupWithComponents,
+  SetupStatus,
+} from "@/src/features/gear/types/gear.types";
+import { supabase } from "@/src/lib/supabase";
+import type { TablesInsert, TablesUpdate } from "@/src/types/database.types";
+
+export const getGearSetups = async (
+  profileId: string,
+): Promise<GearSetupWithComponents[]> => {
+  const { data, error } = await supabase
+    .from("gear_setups")
+    .select("*, gear_components(*)")
+    .eq("profile_id", profileId)
+    .order("created_at", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as GearSetupWithComponents[];
+};
+
+export const updateGearSetupStatus = async (
+  profileId: string,
+  setupId: string,
+  status: SetupStatus,
+): Promise<void> => {
+  if (status === "active") {
+    const { error: resetError } = await supabase
+      .from("gear_setups")
+      .update({ status: "backup" })
+      .eq("profile_id", profileId)
+      .eq("status", "active")
+      .neq("id", setupId);
+
+    if (resetError) throw new Error(resetError.message);
+  }
+
+  const { error } = await supabase
+    .from("gear_setups")
+    .update({ status })
+    .eq("id", setupId);
+
+  if (error) throw new Error(error.message);
+};
+
+export const createGearSetup = async (params: {
+  profileId: string;
+  name: string;
+  weightGrams: number | null;
+  status?: SetupStatus;
+  components: Omit<TablesInsert<"gear_components">, "setup_id">[];
+}): Promise<void> => {
+  const {
+    profileId,
+    name,
+    weightGrams,
+    status = "backup",
+    components,
+  } = params;
+
+  const { data: setup, error: setupError } = await supabase
+    .from("gear_setups")
+    .insert({
+      profile_id: profileId,
+      name,
+      weight_grams: weightGrams,
+      status: status === "active" ? "backup" : status,
+    })
+    .select("id")
+    .single();
+
+  if (setupError) throw new Error(setupError.message);
+
+  const { error: componentsError } = await supabase
+    .from("gear_components")
+    .insert(
+      components.map((component) => ({
+        ...component,
+        setup_id: setup.id,
+      })),
+    );
+
+  if (componentsError) throw new Error(componentsError.message);
+
+  if (status === "active") {
+    await updateGearSetupStatus(profileId, setup.id, "active");
+  }
+};
+
+export const updateGearSetup = async (
+  setupId: string,
+  updates: TablesUpdate<"gear_setups">,
+): Promise<void> => {
+  const { error } = await supabase
+    .from("gear_setups")
+    .update(updates)
+    .eq("id", setupId);
+
+  if (error) throw new Error(error.message);
+};
+
+export const updateGearComponent = async (
+  componentId: string,
+  updates: TablesUpdate<"gear_components">,
+): Promise<void> => {
+  const { error } = await supabase
+    .from("gear_components")
+    .update(updates)
+    .eq("id", componentId);
+
+  if (error) throw new Error(error.message);
+};
