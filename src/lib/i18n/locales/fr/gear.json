@@ -1,0 +1,132 @@
+{
+  "header": {
+    "status": {
+      "active": "Actif",
+      "backup": "Réserve",
+      "archived": "Archivé",
+      "empty": "Aucun setup"
+    }
+  },
+  "setupStatus": {
+    "title": "État du setup"
+  },
+  "aiBanner": {
+    "title": "Conseil IA",
+    "description": "Ton setup actuel est-il vraiment adapté à ton jeu ?",
+    "comingSoon": "Bientôt"
+  },
+  "emptyState": {
+    "title": "Ton sac est vide",
+    "description": "Assemble ta première raquette en 3 étapes rapides (Bois, Coup Droit, Revers) pour suivre l'usure de tes plaques et tes statistiques en match.",
+    "button": "+ Ajouter mon premier setup"
+  },
+  "switcher": {
+    "title": "Mon Sac",
+    "subtitle": "Sélectionne une raquette ou modifie son statut",
+    "status": {
+      "active": "★ Actif (Match)",
+      "backup": "Réserve",
+      "archived": "Archivé"
+    },
+    "addSetup": "Ajouter un nouveau setup"
+  },
+  "bladeForm": {
+    "title": {
+      "create": "Choisis ton Bois",
+      "edit": "Mon Bois & Châssis"
+    },
+    "stepTitle": "Nouveau Setup • Étape 1/3 (Bois)",
+    "model": {
+      "label": "1. MODÈLE DU BOIS",
+      "placeholder": "Ex: Butterfly Viscaria, Timo Boll ALC..."
+    },
+    "speed": {
+      "label": "2. CATÉGORIE DE VITESSE"
+    },
+    "handle": {
+      "label": "3. FORME DU MANCHE",
+      "options": {
+        "FL": "Concave",
+        "ST": "Droit",
+        "AN": "Anatomique",
+        "CP": "Porte-plume"
+      }
+    },
+    "age": {
+      "label": "4. DEPUIS QUAND JOUES-TU AVEC CE BOIS ?",
+      "options": {
+        "new": "Neuf",
+        "under6m": "< 6 mois",
+        "1y": "~1 an",
+        "over2y": "+2 ans"
+      }
+    },
+    "weight": {
+      "label": "POIDS TOTAL DE LA RAQUETTE (G) — OPTIONNEL",
+      "placeholder": "Non renseigné (ex: 184)"
+    },
+    "actions": {
+      "nextStep": "Suivant : Mon Coup Droit (2/3) →",
+      "save": "Enregistrer le châssis"
+    }
+  },
+  "rubberForm": {
+    "title": {
+      "forehand": "Mon Coup Droit",
+      "backhand": "Mon Revers"
+    },
+    "stepTitle": {
+      "forehand": "Nouveau Setup • Étape 2/3 (Coup Droit)",
+      "backhand": "Nouveau Setup • Étape 3/3 (Revers)"
+    },
+    "copyForehand": "Copier mon Coup Droit ({{name}} • {{thickness}})",
+    "model": {
+      "label": "1. MODÈLE DE REVÊTEMENT",
+      "placeholder": "Ex: Tenergy 05, Vega Pro..."
+    },
+    "type": {
+      "label": "2. TYPE DE REVÊTEMENT",
+      "options": {
+        "inverted": "Backside",
+        "hybrid": "Hybride",
+        "short_pips": "Picot court",
+        "long_pips": "Picot long",
+        "anti": "Antitop"
+      }
+    },
+    "color": {
+      "label": "3. COULEUR DE LA PLAQUE",
+      "options": {
+        "black": "Noir",
+        "red": "Rouge",
+        "blue": "Bleu",
+        "green": "Vert"
+      }
+    },
+    "thickness": {
+      "label": "4. ÉPAISSEUR DE MOUSSE (MM)",
+      "placeholder": "Ex: 2.1, 1.8, 0.5..."
+    },
+    "age": {
+      "label": "5. COLLÉ DEPUIS QUAND ?",
+      "options": {
+        "new": "Neuf",
+        "1m": "~1 mois",
+        "3m": "~3 mois",
+        "6m+": "+6 mois"
+      }
+    },
+    "actions": {
+      "nextStep": "Suivant : Mon Revers (3/3) →",
+      "createSetup": "Assembler et créer ce setup ✓",
+      "update": "Enregistrer les modifications",
+      "replace": "Remplacer la plaque (archiver l'actuelle)"
+    }
+  },
+  "validation": {
+    "bladeNameRequired": "Le nom du bois est requis",
+    "rubberNameRequired": "Le nom du revêtement est requis",
+    "weightInvalid": "Poids invalide (entre 50 et 300g)",
+    "thicknessInvalid": "Épaisseur invalide (ex: 1.8, 2.1, OX ou Max)"
+  }
+}

@@ -1,7 +1,8 @@
 {
   "navigation": {
-    "new": "Nouveau",
-    "matches": "Mes Matchs",
+    "new": "New",
+    "matches": "Mes matchs",
+    "gear": "Matériel",
     "profile": "Profil"
   },
   "actions": {

@@ -1,6 +1,9 @@
+import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
+import { getActiveGearSetupId } from "@/src/features/gear/api/gear-api";
 import {
   createSetsMatch,
   updateMatch,
+  updateParticipantGear,
 } from "@/src/features/match/api/matches-api";
 import { SPORTS_RULES } from "@/src/features/match/constants/sports-rules";
 import { useFetchMatch } from "@/src/features/match/hooks/use-fetch-match";
@@ -12,6 +15,7 @@ import { useTranslation } from "react-i18next";
 
 export const useQuickResult = (matchId: string) => {
   const { t } = useTranslation("match");
+  const { profile } = useAuthContext();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [scoreSets, setScoreSets] = useState<{ p1: string; p2: string }[]>([
@@ -87,6 +91,16 @@ export const useQuickResult = (matchId: string) => {
             set_number: index + 1,
           })),
         );
+        if (profile?.id) {
+          const activeGearSetupId = await getActiveGearSetupId(profile.id);
+          if (activeGearSetupId) {
+            await updateParticipantGear(
+              matchId.toString(),
+              profile.id,
+              activeGearSetupId,
+            );
+          }
+        }
         await updateMatch(matchId.toString(), {
           status: "completed",
         });
