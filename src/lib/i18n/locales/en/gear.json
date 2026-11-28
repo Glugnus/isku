@@ -84,8 +84,18 @@
       "label": "1. RUBBER MODEL",
       "placeholder": "Ex: Tenergy 05, Vega Pro..."
     },
+    "type": {
+      "label": "2. RUBBER TYPE",
+      "options": {
+        "inverted": "Inverted",
+        "hybrid": "Hybrid",
+        "short_pips": "Short pips",
+        "long_pips": "Long pips",
+        "anti": "Anti-spin"
+      }
+    },
     "color": {
-      "label": "2. RUBBER COLOR",
+      "label": "3. RUBBER COLOR",
       "options": {
         "black": "Black",
         "red": "Red",
@@ -94,10 +104,11 @@
       }
     },
     "thickness": {
-      "label": "3. SPONGE THICKNESS"
+      "label": "4. SPONGE THICKNESS (MM)",
+      "placeholder": "Ex: 2.1, 1.8, 0.5..."
     },
     "age": {
-      "label": "4. GLUED SINCE WHEN?",
+      "label": "5. GLUED SINCE WHEN?",
       "options": {
         "new": "New",
         "1m": "~1 mo",
@@ -108,13 +119,14 @@
     "actions": {
       "nextStep": "Next: My Backhand (3/3) →",
       "createSetup": "Assemble and create setup ✓",
-      "installNew": "Install this new rubber (100%)",
-      "update": "Update this rubber"
+      "update": "Save changes",
+      "replace": "Replace rubber (archive current)"
     }
   },
   "validation": {
     "bladeNameRequired": "Blade name is required",
     "rubberNameRequired": "Rubber name is required",
-    "weightInvalid": "Invalid weight (between 50 and 300g)"
+    "weightInvalid": "Invalid weight (between 50 and 300g)",
+    "thicknessInvalid": "Invalid thickness (ex: 1.8, 2.1, OX or Max)"
   }
 }

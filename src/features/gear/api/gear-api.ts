@@ -5,6 +5,20 @@ import type {
 import { supabase } from "@/src/lib/supabase";
 import type { TablesInsert, TablesUpdate } from "@/src/types/database.types";
 
+export const getActiveGearSetupId = async (
+  profileId: string,
+): Promise<string | null> => {
+  const { data, error } = await supabase
+    .from("gear_setups")
+    .select("id")
+    .eq("profile_id", profileId)
+    .eq("status", "active")
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data?.id ?? null;
+};
+
 export const getGearSetups = async (
   profileId: string,
 ): Promise<GearSetupWithComponents[]> => {
@@ -108,4 +122,22 @@ export const updateGearComponent = async (
     .eq("id", componentId);
 
   if (error) throw new Error(error.message);
+};
+
+export const replaceGearComponent = async (
+  oldComponentId: string,
+  newComponent: TablesInsert<"gear_components">,
+): Promise<void> => {
+  const { error: unmountError } = await supabase
+    .from("gear_components")
+    .update({ unmounted_at: new Date().toISOString() })
+    .eq("id", oldComponentId);
+
+  if (unmountError) throw new Error(unmountError.message);
+
+  const { error: insertError } = await supabase
+    .from("gear_components")
+    .insert(newComponent);
+
+  if (insertError) throw new Error(insertError.message);
 };

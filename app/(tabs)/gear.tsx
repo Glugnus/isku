@@ -27,6 +27,7 @@ export default function GearScreen() {
     createFullSetup,
     saveBlade,
     saveRubber,
+    replaceRubber,
   } = useGearSetups();
 
   const {
@@ -107,6 +108,7 @@ export default function GearScreen() {
         onCreateFullSetup={createFullSetup}
         onSaveBlade={saveBlade}
         onSaveRubber={saveRubber}
+        onReplaceRubber={replaceRubber}
       />
     </ScreenLayout>
   );

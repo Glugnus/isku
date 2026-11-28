@@ -3,13 +3,21 @@ import ControlledInput from "@/src/components/utils/controlled-input";
 import { useRubberForm } from "@/src/features/gear/hooks/use-rubber-form";
 import {
   RubberFormValues,
-  THICKNESS_VALUES,
+  THICKNESS_SHORTCUTS,
 } from "@/src/features/gear/schemas/gear-schema";
 import { colors } from "@/src/lib/colors";
 import { ArrowLeft, Copy } from "lucide-react-native";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+
+const RUBBER_TYPES = [
+  { labelKey: "rubberForm.type.options.inverted", value: "inverted" },
+  { labelKey: "rubberForm.type.options.hybrid", value: "hybrid" },
+  { labelKey: "rubberForm.type.options.short_pips", value: "short_pips" },
+  { labelKey: "rubberForm.type.options.long_pips", value: "long_pips" },
+  { labelKey: "rubberForm.type.options.anti", value: "anti" },
+] as const;
 
 const RUBBER_COLORS = [
   {
@@ -48,6 +56,7 @@ interface GearRubberFormProps {
   isCreatingSetup?: boolean;
   onBack?: () => void;
   onSubmit: (values: RubberFormValues) => void | Promise<void>;
+  onReplace?: (values: RubberFormValues) => void | Promise<void>;
 }
 
 export default function GearRubberForm({
@@ -57,27 +66,29 @@ export default function GearRubberForm({
   isCreatingSetup = false,
   onBack,
   onSubmit,
+  onReplace,
 }: GearRubberFormProps) {
   const { t } = useTranslation("gear");
   const {
     control,
     isSubmitting,
-    agePreset,
+    thickness,
+    setThickness,
     copyFromForehand,
     onSubmit: handleFormSubmit,
+    onReplace: handleFormReplace,
   } = useRubberForm({
     side,
     initialValues,
     onSubmit,
+    onReplace,
   });
 
   const submitTitle = isCreatingSetup
     ? side === "forehand"
       ? t("rubberForm.actions.nextStep")
       : t("rubberForm.actions.createSetup")
-    : agePreset === "new"
-      ? t("rubberForm.actions.installNew")
-      : t("rubberForm.actions.update");
+    : t("rubberForm.actions.update");
 
   return (
     <View>
@@ -139,8 +150,47 @@ export default function GearRubberForm({
         size="sm"
       />
 
-      {/* 2. Couleur du revêtement */}
+      {/* 2. Type de revêtement */}
       <Text className="text-[10px] text-muted font-bold uppercase mt-3 mb-1.5">
+        {t("rubberForm.type.label")}
+      </Text>
+      <Controller
+        control={control}
+        name="rubberType"
+        render={({ field: { value, onChange } }) => (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            className="mb-3"
+          >
+            {RUBBER_TYPES.map((rt) => {
+              const isSelected = value === rt.value;
+              return (
+                <Pressable
+                  key={rt.value}
+                  onPress={() => onChange(rt.value)}
+                  className={`px-3 py-1.5 rounded-xl border mr-1.5 ${
+                    isSelected
+                      ? "bg-primary border-primary"
+                      : "bg-background/50 border-white/10"
+                  }`}
+                >
+                  <Text
+                    className={`text-xs font-bold ${
+                      isSelected ? "text-background" : "text-neutral"
+                    }`}
+                  >
+                    {t(rt.labelKey)}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        )}
+      />
+
+      {/* 3. Couleur du revêtement */}
+      <Text className="text-[10px] text-muted font-bold uppercase mb-1.5">
         {t("rubberForm.color.label")}
       </Text>
       <Controller
@@ -177,42 +227,47 @@ export default function GearRubberForm({
         )}
       />
 
-      {/* 3. Épaisseur de mousse */}
-      <Text className="text-[10px] text-muted font-bold uppercase mb-1.5">
-        {t("rubberForm.thickness.label")}
-      </Text>
-      <Controller
-        control={control}
-        name="thickness"
-        render={({ field: { value, onChange } }) => (
-          <View className="flex-row gap-2 mb-3">
-            {THICKNESS_VALUES.map((th) => {
-              const isSelected = value === th;
-              return (
-                <Pressable
-                  key={th}
-                  onPress={() => onChange(th)}
-                  className={`flex-1 py-2 rounded-xl items-center border ${
-                    isSelected
-                      ? side === "forehand"
-                        ? "bg-secondary border-secondary"
-                        : "bg-red border-red"
-                      : "bg-background/50 border-white/10"
+      {/* 4. Épaisseur de mousse (décimal ou raccourci OX / Max) */}
+      <View className="flex-row items-end gap-2 mb-3">
+        <View className="flex-1">
+          <ControlledInput
+            control={control}
+            name="thickness"
+            label={t("rubberForm.thickness.label")}
+            placeholder={t("rubberForm.thickness.placeholder")}
+            keyboardType="decimal-pad"
+            size="sm"
+          />
+        </View>
+
+        <View className="flex-row gap-1.5 pb-0.5">
+          {THICKNESS_SHORTCUTS.map((shortcut) => {
+            const isSelected =
+              thickness?.trim().toLowerCase() === shortcut.toLowerCase();
+            return (
+              <Pressable
+                key={shortcut}
+                onPress={() => setThickness(shortcut)}
+                className={`px-3 py-3 rounded-xl items-center border ${
+                  isSelected
+                    ? side === "forehand"
+                      ? "bg-secondary border-secondary"
+                      : "bg-red border-red"
+                    : "bg-background/50 border-white/10"
+                }`}
+              >
+                <Text
+                  className={`text-xs font-bold ${
+                    isSelected ? "text-white" : "text-neutral"
                   }`}
                 >
-                  <Text
-                    className={`text-xs font-bold ${
-                      isSelected ? "text-white" : "text-neutral"
-                    }`}
-                  >
-                    {th}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        )}
-      />
+                  {shortcut}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
 
       {/* 4. Collé depuis quand ? */}
       <Text className="text-[10px] text-muted font-bold uppercase mb-1.5">
@@ -249,13 +304,26 @@ export default function GearRubberForm({
         )}
       />
 
-      <Button
-        title={submitTitle}
-        onPress={handleFormSubmit}
-        isLoading={isSubmitting}
-        disabled={isSubmitting}
-        variant="primary"
-      />
+      <View className="gap-2">
+        <Button
+          title={submitTitle}
+          onPress={handleFormSubmit}
+          isLoading={isSubmitting}
+          disabled={isSubmitting}
+          variant="primary"
+          size="sm"
+        />
+
+        {!isCreatingSetup && handleFormReplace && (
+          <Button
+            title={t("rubberForm.actions.replace")}
+            onPress={handleFormReplace}
+            disabled={isSubmitting}
+            variant="surface"
+            size="sm"
+          />
+        )}
+      </View>
     </View>
   );
 }

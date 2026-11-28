@@ -2,6 +2,7 @@ import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
 import {
   createGearSetup,
   getGearSetups,
+  replaceGearComponent,
   updateGearComponent,
   updateGearSetup,
   updateGearSetupStatus,
@@ -14,7 +15,10 @@ import type {
   GearSetupWithComponents,
   SetupStatus,
 } from "@/src/features/gear/types/gear.types";
-import { presetToInstalledAt } from "@/src/features/gear/utils/gear-utils";
+import {
+  formatThicknessForStorage,
+  presetToInstalledAt,
+} from "@/src/features/gear/utils/gear-utils";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 
@@ -109,15 +113,17 @@ export const useGearSetups = () => {
         {
           slot: "forehand",
           name: forehandValues.name,
+          rubber_type: forehandValues.rubberType,
           color: forehandValues.color,
-          thickness: forehandValues.thickness,
+          thickness: formatThicknessForStorage(forehandValues.thickness),
           installed_at: presetToInstalledAt(forehandValues.agePreset),
         },
         {
           slot: "backhand",
           name: backhandValues.name,
+          rubber_type: backhandValues.rubberType,
           color: backhandValues.color,
-          thickness: backhandValues.thickness,
+          thickness: formatThicknessForStorage(backhandValues.thickness),
           installed_at: presetToInstalledAt(backhandValues.agePreset),
         },
       ],
@@ -155,9 +161,31 @@ export const useGearSetups = () => {
 
     await updateGearComponent(target.id, {
       name: values.name,
+      rubber_type: values.rubberType,
       color: values.color,
-      thickness: values.thickness,
+      thickness: formatThicknessForStorage(values.thickness),
       installed_at: presetToInstalledAt(values.agePreset),
+    });
+
+    await fetchSetups();
+  };
+
+  const replaceRubber = async (
+    side: "forehand" | "backhand",
+    values: RubberFormValues,
+  ) => {
+    const target = side === "forehand" ? forehand : backhand;
+    if (!currentSetup || !target) return;
+
+    await replaceGearComponent(target.id, {
+      setup_id: currentSetup.id,
+      slot: side,
+      name: values.name,
+      rubber_type: values.rubberType,
+      color: values.color,
+      thickness: formatThicknessForStorage(values.thickness),
+      installed_at: presetToInstalledAt(values.agePreset),
+      play_time_seconds: 0,
     });
 
     await fetchSetups();
@@ -178,5 +206,6 @@ export const useGearSetups = () => {
     createFullSetup,
     saveBlade,
     saveRubber,
+    replaceRubber,
   };
 };

@@ -92,6 +92,7 @@ export type Database = {
           profile_id: string | null;
           guest_name: string | null;
           team: number;
+          gear_setup_id: string | null;
         };
         Insert: {
           id?: never;
@@ -101,6 +102,7 @@ export type Database = {
           profile_id?: string | null;
           guest_name?: string | null;
           team?: number;
+          gear_setup_id?: string | null;
         };
         Update: {
           id?: never;
@@ -110,6 +112,7 @@ export type Database = {
           profile_id?: string | null;
           guest_name?: string | null;
           team?: number;
+          gear_setup_id?: string | null;
         };
         Relationships: [
           {
@@ -124,6 +127,13 @@ export type Database = {
             columns: ["profile_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "match_participants_gear_setup_id_fkey";
+            columns: ["gear_setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
             referencedColumns: ["id"];
           },
         ];

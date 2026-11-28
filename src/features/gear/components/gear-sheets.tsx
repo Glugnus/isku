@@ -47,6 +47,10 @@ interface GearSheetsProps {
     side: "forehand" | "backhand",
     values: RubberFormValues,
   ) => Promise<void>;
+  onReplaceRubber: (
+    side: "forehand" | "backhand",
+    values: RubberFormValues,
+  ) => Promise<void>;
 }
 
 export default function GearSheets({
@@ -69,6 +73,7 @@ export default function GearSheets({
   onCreateFullSetup,
   onSaveBlade,
   onSaveRubber,
+  onReplaceRubber,
 }: GearSheetsProps) {
   const { t } = useTranslation("gear");
 
@@ -178,6 +183,14 @@ export default function GearSheets({
             forehandDraft={isCreatingSetup ? draftForehand : undefined}
             onBack={onPreviousStep}
             onSubmit={(values) => handleRubberSubmit(activeSheet, values)}
+            onReplace={
+              isCreatingSetup
+                ? undefined
+                : async (values) => {
+                    await onReplaceRubber(activeSheet, values);
+                    onClose();
+                  }
+            }
           />
         )}
       </BottomSheet>

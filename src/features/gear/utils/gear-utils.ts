@@ -3,9 +3,9 @@ import {
   BladeFormValues,
   HANDLE_TYPES,
   RUBBER_COLOR_VALUES,
+  RUBBER_TYPE_VALUES,
   RubberFormValues,
   SPEED_CATEGORIES,
-  THICKNESS_VALUES,
 } from "@/src/features/gear/schemas/gear-schema";
 import type {
   GearComponent,
@@ -30,9 +30,66 @@ export function presetToInstalledAt(preset: AgePreset): string {
   return date.toISOString();
 }
 
+export function installedAtToBladePreset(
+  installedAt: string,
+): BladeFormValues["agePreset"] {
+  const days =
+    Math.max(0, Date.now() - new Date(installedAt).getTime()) /
+    (1000 * 60 * 60 * 24);
+
+  if (days < 30) return "new";
+  if (days < 180) return "<6m";
+  if (days < 540) return "1y";
+  return "2y+";
+}
+
+export function installedAtToRubberPreset(
+  installedAt: string,
+): RubberFormValues["agePreset"] {
+  const days =
+    Math.max(0, Date.now() - new Date(installedAt).getTime()) /
+    (1000 * 60 * 60 * 24);
+
+  if (days < 15) return "new";
+  if (days < 60) return "1m";
+  if (days < 150) return "3m";
+  return "6m+";
+}
+
 export function formatPlayTimeHours(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
   return `${hours}h`;
+}
+
+const RUBBER_LIFESPAN: Record<
+  RubberFormValues["rubberType"],
+  { days: number; hours: number }
+> = {
+  inverted: { days: 180, hours: 80 },
+  hybrid: { days: 180, hours: 80 },
+  short_pips: { days: 300, hours: 120 },
+  long_pips: { days: 450, hours: 180 },
+  anti: { days: 730, hours: 300 },
+};
+
+export function calculateRubberHealth(
+  installedAt: string,
+  playTimeSeconds: number,
+  rubberType?: GearComponent["rubber_type"],
+): number {
+  const lifespan =
+    rubberType && rubberType in RUBBER_LIFESPAN
+      ? RUBBER_LIFESPAN[rubberType]
+      : RUBBER_LIFESPAN.inverted;
+
+  const elapsedMs = Math.max(0, Date.now() - new Date(installedAt).getTime());
+  const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
+  const elapsedHours = playTimeSeconds / 3600;
+
+  const ageHealth = Math.max(0, 100 - (elapsedDays / lifespan.days) * 100);
+  const playHealth = Math.max(0, 100 - (elapsedHours / lifespan.hours) * 100);
+
+  return Math.round(Math.min(ageHealth, playHealth));
 }
 
 export function formatAgeMonths(installedAt: string): string {
@@ -86,9 +143,21 @@ export function getBladeInitialValues(
     )
       ? (blade.handle_type as BladeFormValues["handleType"])
       : "FL",
-    agePreset: "1y",
+    agePreset: installedAtToBladePreset(blade.installed_at),
     weightGrams: weightGrams ? String(weightGrams) : "",
   };
+}
+
+export function formatThicknessForStorage(value: string): string {
+  const normalized = value.trim().replace(",", ".");
+  if (normalized.toLowerCase() === "ox") return "OX";
+  if (normalized.toLowerCase() === "max") return "Max";
+  return `${normalized} mm`;
+}
+
+export function parseThicknessForInput(stored: string | null): string {
+  if (!stored) return "2.1";
+  return stored.replace(/\s*mm$/i, "").trim();
 }
 
 export function getRubberInitialValues(
@@ -99,6 +168,11 @@ export function getRubberInitialValues(
 
   return {
     name: component.name,
+    rubberType: RUBBER_TYPE_VALUES.includes(
+      component.rubber_type as RubberFormValues["rubberType"],
+    )
+      ? (component.rubber_type as RubberFormValues["rubberType"])
+      : "inverted",
     color: RUBBER_COLOR_VALUES.includes(
       component.color as RubberFormValues["color"],
     )
@@ -106,11 +180,7 @@ export function getRubberInitialValues(
       : side === "forehand"
         ? "black"
         : "red",
-    thickness: THICKNESS_VALUES.includes(
-      component.thickness as RubberFormValues["thickness"],
-    )
-      ? (component.thickness as RubberFormValues["thickness"])
-      : "2.1 mm",
-    agePreset: "1m",
+    thickness: parseThicknessForInput(component.thickness),
+    agePreset: installedAtToRubberPreset(component.installed_at),
   };
 }

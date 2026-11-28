@@ -84,8 +84,18 @@
       "label": "1. MODÈLE DE REVÊTEMENT",
       "placeholder": "Ex: Tenergy 05, Vega Pro..."
     },
+    "type": {
+      "label": "2. TYPE DE REVÊTEMENT",
+      "options": {
+        "inverted": "Backside",
+        "hybrid": "Hybride",
+        "short_pips": "Picot court",
+        "long_pips": "Picot long",
+        "anti": "Antitop"
+      }
+    },
     "color": {
-      "label": "2. COULEUR DE LA PLAQUE",
+      "label": "3. COULEUR DE LA PLAQUE",
       "options": {
         "black": "Noir",
         "red": "Rouge",
@@ -94,10 +104,11 @@
       }
     },
     "thickness": {
-      "label": "3. ÉPAISSEUR DE MOUSSE"
+      "label": "4. ÉPAISSEUR DE MOUSSE (MM)",
+      "placeholder": "Ex: 2.1, 1.8, 0.5..."
     },
     "age": {
-      "label": "4. COLLÉ DEPUIS QUAND ?",
+      "label": "5. COLLÉ DEPUIS QUAND ?",
       "options": {
         "new": "Neuf",
         "1m": "~1 mois",
@@ -108,13 +119,14 @@
     "actions": {
       "nextStep": "Suivant : Mon Revers (3/3) →",
       "createSetup": "Assembler et créer ce setup ✓",
-      "installNew": "Installer cette nouvelle plaque (100%)",
-      "update": "Mettre à jour ce revêtement"
+      "update": "Enregistrer les modifications",
+      "replace": "Remplacer la plaque (archiver l'actuelle)"
     }
   },
   "validation": {
     "bladeNameRequired": "Le nom du bois est requis",
     "rubberNameRequired": "Le nom du revêtement est requis",
-    "weightInvalid": "Poids invalide (entre 50 et 300g)"
+    "weightInvalid": "Poids invalide (entre 50 et 300g)",
+    "thicknessInvalid": "Épaisseur invalide (ex: 1.8, 2.1, OX ou Max)"
   }
 }

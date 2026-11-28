@@ -4,6 +4,7 @@ import type {
   GearComponent,
 } from "@/src/features/gear/types/gear.types";
 import {
+  calculateRubberHealth,
   formatAgeMonths,
   formatPlayTimeHours,
 } from "@/src/features/gear/utils/gear-utils";
@@ -56,6 +57,11 @@ export default function GearSetupStatus({
           title={forehand.name}
           tone="secondary"
           subtitle={`• ${formatAgeMonths(forehand.installed_at)} (${formatPlayTimeHours(forehand.play_time_seconds)})`}
+          progress={calculateRubberHealth(
+            forehand.installed_at,
+            forehand.play_time_seconds,
+            forehand.rubber_type,
+          )}
           onPress={() => onSelectSlot("forehand")}
         />
       )}
@@ -66,6 +72,11 @@ export default function GearSetupStatus({
           title={backhand.name}
           tone="danger"
           subtitle={`• ${formatAgeMonths(backhand.installed_at)} (${formatPlayTimeHours(backhand.play_time_seconds)})`}
+          progress={calculateRubberHealth(
+            backhand.installed_at,
+            backhand.play_time_seconds,
+            backhand.rubber_type,
+          )}
           onPress={() => onSelectSlot("backhand")}
         />
       )}
