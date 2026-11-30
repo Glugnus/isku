@@ -141,3 +141,32 @@ export const replaceGearComponent = async (
 
   if (insertError) throw new Error(insertError.message);
 };
+
+export const incrementGearPlayTime = async (
+  setupId: string,
+  addedSeconds: number,
+): Promise<void> => {
+  if (addedSeconds <= 0) return;
+
+  const { data: mountedComponents, error: fetchError } = await supabase
+    .from("gear_components")
+    .select("id, play_time_seconds")
+    .eq("setup_id", setupId)
+    .is("unmounted_at", null);
+
+  if (fetchError) throw new Error(fetchError.message);
+  if (!mountedComponents?.length) return;
+
+  await Promise.all(
+    mountedComponents.map(async (component) => {
+      const { error } = await supabase
+        .from("gear_components")
+        .update({
+          play_time_seconds: component.play_time_seconds + addedSeconds,
+        })
+        .eq("id", component.id);
+
+      if (error) throw new Error(error.message);
+    }),
+  );
+};

@@ -48,6 +48,7 @@ export type Database = {
           status: "planned" | "ongoing" | "completed";
           location: string | null;
           scheduled_at: string | null;
+          duration_seconds: number | null;
         };
         Insert: {
           id?: string;
@@ -60,6 +61,7 @@ export type Database = {
           status?: "planned" | "ongoing" | "completed";
           location?: string | null;
           scheduled_at?: string | null;
+          duration_seconds?: number | null;
         };
         Update: {
           id?: string;
@@ -72,6 +74,7 @@ export type Database = {
           status?: "planned" | "ongoing" | "completed";
           location?: string | null;
           scheduled_at?: string | null;
+          duration_seconds?: number | null;
         };
         Relationships: [
           {

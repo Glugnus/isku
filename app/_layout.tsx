@@ -6,7 +6,12 @@ import AuthProvider from "@/src/features/auth/providers/auth-provider";
 import { useMatchStore } from "@/src/features/match/store/use-match-store";
 import { colors } from "@/src/lib/colors";
 import "@/src/lib/i18n/config";
-import { Stack, useRouter } from "expo-router";
+import {
+  Stack,
+  useRootNavigationState,
+  useRouter,
+  useSegments,
+} from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -17,20 +22,29 @@ const headerTitle = () => <TextLogo width={200} height={38} />;
 function RootNavigator() {
   const { isLoading, isLoggedIn } = useAuthContext();
   const router = useRouter();
+  const segments = useSegments();
+  const navigationState = useRootNavigationState();
   const match = useMatchStore((state) => state.match);
 
   useEffect(() => {
-    if (!isLoading && isLoggedIn) {
-      if (match?.status === "ongoing") {
-        router.replace({
-          pathname: "/match/[id]/tracker",
-          params: {
-            id: match?.id,
-          },
-        });
-      }
+    if (!navigationState?.key || isLoading || !isLoggedIn) return;
+    if (match?.status === "ongoing" && segments[0] !== "match") {
+      router.replace({
+        pathname: "/match/[id]/tracker",
+        params: {
+          id: match.id,
+        },
+      });
     }
-  }, [isLoading, isLoggedIn, match?.id, match?.status, router]);
+  }, [
+    navigationState?.key,
+    isLoading,
+    isLoggedIn,
+    match?.id,
+    match?.status,
+    segments,
+    router,
+  ]);
 
   if (isLoading) {
     return null;

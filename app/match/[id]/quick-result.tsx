@@ -1,6 +1,7 @@
 import ScreenLayout from "@/src/components/ui/screen-layout";
 import ScreenLoader from "@/src/components/ui/screen-loader";
 import UndoButton from "@/src/components/ui/undo-button";
+import QuickResultDuration from "@/src/features/match/components/quick-result/quick-result-duration";
 import QuickResultFooter from "@/src/features/match/components/quick-result/quick-result-footer";
 import QuickResultHeader from "@/src/features/match/components/quick-result/quick-result-header";
 import QuickResultTable from "@/src/features/match/components/quick-result/quick-result-table";
@@ -21,6 +22,8 @@ export default function QuickResultScreen() {
     handleUndo,
     scoreSets,
     handleSaveMatchResult,
+    durationMinutes,
+    setDurationMinutes,
     isSaving,
     isFetching,
   } = useQuickResult(matchId);
@@ -45,6 +48,10 @@ export default function QuickResultScreen() {
           <UndoButton
             onPress={handleUndo}
             label={t("quickResult.undoLastSet")}
+          />
+          <QuickResultDuration
+            value={durationMinutes}
+            onChange={setDurationMinutes}
           />
           <QuickResultFooter
             winner={matchResult.matchWinner}

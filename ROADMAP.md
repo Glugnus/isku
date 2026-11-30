@@ -31,19 +31,19 @@ Ce document retrace la vision produit, les jalons de développement et les persp
 
 > **Objectif** : Élargir l'audience, amorcer la collecte de données matérielles sans complexité algorithmique et enrichir la viralité des Stories.
 
-- [X] **Authentification Sociale Native (Google & Apple)** :
+- [x] **Authentification Sociale Native (Google & Apple)** :
   - Remplacement du flux OAuth web actuel par les flux natifs (Google One Tap / Credential Manager & Apple Authentication avec biométrie).
   - Réduction drastique de la friction à l'inscription/connexion.
   - Transition de l'environnement vers les Development Builds d'Expo (`expo-dev-client`) requise pour le SDK Google natif.
 - [x] **Internationalisation (i18n)** :
   - Support natif de l'Anglais et du Français.
   - Architecture modulaire facilitant l'ajout ultérieur d'autres langues (Espagnol, Allemand, Italien).
-- [ ] **Brique Matériel "Mon Sac / Mon Setup" (Socle V1.1)** *(spécifications détaillées dans [GEAR_ROADMAP.md](file:///c:/Users/perne/Documents/isku/GEAR_ROADMAP.md))* :
+- [x] **Brique Matériel "Mon Sac / Mon Setup" (Socle V1.1)** _(spécifications détaillées dans [GEAR_ROADMAP.md](file:///c:/Users/perne/Documents/isku/GEAR_ROADMAP.md))_ :
   - Modèle de données évolutif : Architecture modulaire `Sport -> Setup -> Components` (bois, revêtements CD/RV, épaisseurs, poids, statut actif/réserve/archivé).
   - **Écran "Mon Sac" & Signature Visuelle Isku** : Vue éclatée (exploded view) façon blueprint technique SVG, carrousel de navigation et diagnostic rapide (poids, âge, heures, usure déclarative).
   - **Association automatique aux matchs** : Sélection du setup lors de la préparation de match et historique immuable.
   - **Compteur automatique d'heures de jeu** : Cumul automatique alimenté par le chronomètre live (Mode Arbitre) ou la durée saisie (Mode Rapide).
-- [ ] **Chronométrage & Précision du Temps de Jeu (Modes Arbitre & Rapide)** :
+- [x] **Chronométrage & Précision du Temps de Jeu (Modes Arbitre & Rapide)** :
   - **Chronomètre en direct (Mode Arbitre)** : Affichage et suivi du temps de match effectif en direct pendant l'arbitrage (avec gestion des pauses / temps morts et reprise).
   - **Saisie de la durée (Mode Rapide)** : Ajout d'un champ de saisie (input) du temps de jeu lors de l'enregistrement rapide d'un match (essentiel pour fiabiliser le cumul d'heures et le calcul d'usure du matériel).
 - [ ] **Viralité & Affiliation passive** :
