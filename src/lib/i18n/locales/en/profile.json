@@ -21,10 +21,16 @@
       "completedMatches": "Completed matches",
       "lostMatches": "Matches lost",
       "setsPlayed": "Sets played",
-      "pendingMatches": "Pending matches"
+      "setsWon": "Sets won",
+      "pendingMatches": "Pending matches",
+      "totalMatchTime": "Total match time",
+      "avgMatchDuration": "Avg match duration"
     }
   },
   "stats": {
+    "setupFilter": {
+      "all": "All setups"
+    },
     "service": {
       "title": "Serve & return",
       "ownServe": "On own serve",
@@ -36,7 +42,11 @@
       "unforcedErrors": "Unforced errors",
       "maxLead": "Biggest lead",
       "longestStreak": "Longest streak (points)",
-      "maxDeficit": "Max deficit overcome"
+      "maxDeficit": "Max deficit overcome",
+      "longestMatch": "Longest match",
+      "avgSetDuration": "Avg set duration",
+      "avgSetsPerWin": "Avg sets / win",
+      "avgSetsPerLoss": "Avg sets / loss"
     }
   },
   "avatar": {

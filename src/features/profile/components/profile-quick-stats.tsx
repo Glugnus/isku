@@ -3,6 +3,7 @@ import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
 import ProfileStatCard from "@/src/features/profile/components/profile-stat-card";
 import ProfileStatRow from "@/src/features/profile/components/profile-stat-row";
 import { useProfileStatsContext } from "@/src/features/profile/hooks/use-profile-stats-context";
+import { formatMatchDuration } from "@/src/features/profile/utils/duration-formatter";
 import { colors } from "@/src/lib/colors";
 import { Activity, Share2, Target, Trophy } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -50,9 +51,24 @@ export default function ProfileQuickStats() {
       value: quickStats?.setsPlayed.toString(),
     },
     {
+      id: "setsWon",
+      label: t("quickStats.global.setsWon"),
+      value: quickStats?.setsWon.toString(),
+    },
+    {
       id: "pending",
       label: t("quickStats.global.pendingMatches"),
       value: quickStats?.pending.toString(),
+    },
+    {
+      id: "totalMatchTime",
+      label: t("quickStats.global.totalMatchTime"),
+      value: formatMatchDuration(quickStats?.totalMatchDurationSeconds),
+    },
+    {
+      id: "avgMatchDuration",
+      label: t("quickStats.global.avgMatchDuration"),
+      value: formatMatchDuration(quickStats?.avgMatchDurationSeconds),
     },
   ];
 
