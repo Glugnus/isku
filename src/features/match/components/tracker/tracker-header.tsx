@@ -1,4 +1,6 @@
+import MatchTimerBadge from "@/src/features/match/components/tracker/match-timer-badge";
 import TrackerHeaderPlayer from "@/src/features/match/components/tracker/tracker-header-players";
+import { useMatchTimer } from "@/src/features/match/hooks/use-match-timer";
 import { MatchSet, PlayerKey } from "@/src/features/match/types/match.types";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -25,6 +27,7 @@ export default function TrackerHeader({
   currentSet,
 }: TrackerHeaderProps) {
   const { t } = useTranslation("match");
+  const { formattedTime, isPaused, toggleTimer } = useMatchTimer();
   return (
     <View>
       <View className="py-3 flex-row items-center justify-between">
@@ -52,6 +55,11 @@ export default function TrackerHeader({
           playerKey="p2"
         />
       </View>
+      <MatchTimerBadge
+        formattedTime={formattedTime}
+        isPaused={isPaused}
+        onTogglePause={toggleTimer}
+      />
       {sets.length > 0 && (
         <View className="flex-row items-center justify-center gap-x-3 pt-2 px-4 bg-background/60 border-t border-muted/20">
           <Text className="text-muted text-[10px] font-bold uppercase tracking-wider">

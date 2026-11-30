@@ -1,5 +1,8 @@
 import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
-import { getActiveGearSetupId } from "@/src/features/gear/api/gear-api";
+import {
+  getActiveGearSetupId,
+  incrementGearPlayTime,
+} from "@/src/features/gear/api/gear-api";
 import {
   createPointsMatch,
   createSetsMatch,
@@ -14,7 +17,8 @@ import { useTranslation } from "react-i18next";
 export const useSaveTrackerMatch = () => {
   const { t } = useTranslation("match");
   const { profile } = useAuthContext();
-  const { sets, points, match, updateMatchStatus } = useMatchStore();
+  const { sets, points, match, updateMatchStatus, pauseTimer } =
+    useMatchStore();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -41,6 +45,7 @@ export const useSaveTrackerMatch = () => {
             type: p.actionType,
           })),
         );
+        const durationSeconds = pauseTimer();
         if (profile?.id) {
           const activeGearSetupId = await getActiveGearSetupId(profile.id);
           if (activeGearSetupId) {
@@ -49,10 +54,12 @@ export const useSaveTrackerMatch = () => {
               profile.id,
               activeGearSetupId,
             );
+            await incrementGearPlayTime(activeGearSetupId, durationSeconds);
           }
         }
         await updateMatch(match.id.toString(), {
           status: "completed",
+          duration_seconds: durationSeconds > 0 ? durationSeconds : null,
         });
         updateMatchStatus("completed");
         router.replace({

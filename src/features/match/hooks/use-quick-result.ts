@@ -1,5 +1,8 @@
 import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
-import { getActiveGearSetupId } from "@/src/features/gear/api/gear-api";
+import {
+  getActiveGearSetupId,
+  incrementGearPlayTime,
+} from "@/src/features/gear/api/gear-api";
 import {
   createSetsMatch,
   updateMatch,
@@ -18,6 +21,7 @@ export const useQuickResult = (matchId: string) => {
   const { profile } = useAuthContext();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [durationMinutes, setDurationMinutes] = useState("");
   const [scoreSets, setScoreSets] = useState<{ p1: string; p2: string }[]>([
     { p1: "", p2: "" },
   ]);
@@ -91,6 +95,12 @@ export const useQuickResult = (matchId: string) => {
             set_number: index + 1,
           })),
         );
+        const parsedMinutes = parseInt(durationMinutes, 10);
+        const durationSeconds =
+          !Number.isNaN(parsedMinutes) && parsedMinutes > 0
+            ? parsedMinutes * 60
+            : 0;
+
         if (profile?.id) {
           const activeGearSetupId = await getActiveGearSetupId(profile.id);
           if (activeGearSetupId) {
@@ -99,10 +109,14 @@ export const useQuickResult = (matchId: string) => {
               profile.id,
               activeGearSetupId,
             );
+            if (durationSeconds > 0) {
+              await incrementGearPlayTime(activeGearSetupId, durationSeconds);
+            }
           }
         }
         await updateMatch(matchId.toString(), {
           status: "completed",
+          duration_seconds: durationSeconds > 0 ? durationSeconds : null,
         });
         router.back();
       } catch (err) {
@@ -125,5 +139,7 @@ export const useQuickResult = (matchId: string) => {
     players,
     handleUndo,
     handleSaveMatchResult,
+    durationMinutes,
+    setDurationMinutes,
   };
 };

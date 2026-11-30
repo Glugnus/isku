@@ -63,6 +63,10 @@
     "table": {
       "player": "Joueur",
       "points": "Points"
+    },
+    "duration": {
+      "label": "Durée du match (min) — optionnel",
+      "placeholder": "min"
     }
   },
   "stats": {
