@@ -51,8 +51,14 @@ export const getProfileMatchData = async (profileId: string) => {
       `
       team,
       match_id,
+      gear_setup_id,
+      gear_setups(
+        id,
+        name
+      ),
       matches(
         status,
+        duration_seconds,
         match_sets(
           *,
           match_points(

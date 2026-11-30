@@ -21,10 +21,16 @@
       "completedMatches": "Matchs terminés",
       "lostMatches": "Matchs perdus",
       "setsPlayed": "Sets disputés",
-      "pendingMatches": "Matchs en attente"
+      "setsWon": "Sets gagnés",
+      "pendingMatches": "Matchs en attente",
+      "totalMatchTime": "Temps total en match",
+      "avgMatchDuration": "Durée moyenne d'un match"
     }
   },
   "stats": {
+    "setupFilter": {
+      "all": "Tous les setups"
+    },
     "service": {
       "title": "Service & retour",
       "ownServe": "Sur son service",
@@ -36,7 +42,11 @@
       "unforcedErrors": "Fautes directes",
       "maxLead": "Plus grande avance",
       "longestStreak": "Plus longue série (points)",
-      "maxDeficit": "Retard max remonté"
+      "maxDeficit": "Retard max remonté",
+      "longestMatch": "Match le plus long",
+      "avgSetDuration": "Durée moyenne par set",
+      "avgSetsPerWin": "Sets moy. / victoire",
+      "avgSetsPerLoss": "Sets moy. / défaite"
     }
   },
   "avatar": {
