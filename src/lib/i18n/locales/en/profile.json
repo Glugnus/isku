@@ -16,6 +16,20 @@
       "winRate": "Win rate",
       "stories": "Stories"
     },
+    "training": {
+      "title": "Training",
+      "addButton": "+ Session",
+      "totalVolume": "Total volume",
+      "sheet": {
+        "title": "Add training session",
+        "subtitle": "Log a session to track your volume and rubber wear",
+        "durationLabel": "Session duration",
+        "customDurationPlaceholder": "Custom duration (minutes)",
+        "setupLabel": "Racket used",
+        "noSetup": "None",
+        "submit": "Save session"
+      }
+    },
     "global": {
       "title": "Overall record",
       "completedMatches": "Completed matches",

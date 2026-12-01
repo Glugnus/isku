@@ -16,6 +16,20 @@
       "winRate": "Taux",
       "stories": "Stories"
     },
+    "training": {
+      "title": "Entraînement",
+      "addButton": "+ Séance",
+      "totalVolume": "Volume total",
+      "sheet": {
+        "title": "Ajouter une séance",
+        "subtitle": "Enregistre une séance pour suivre ton volume et l'usure de tes plaques",
+        "durationLabel": "Durée de la séance",
+        "customDurationPlaceholder": "Durée libre (en minutes)",
+        "setupLabel": "Raquette utilisée",
+        "noSetup": "Aucune",
+        "submit": "Enregistrer la séance"
+      }
+    },
     "global": {
       "title": "Bilan global",
       "completedMatches": "Matchs terminés",
