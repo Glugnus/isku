@@ -5,6 +5,7 @@ import ProfileStatRow from "@/src/features/profile/components/profile-stat-row";
 import { useProfileStatsContext } from "@/src/features/profile/hooks/use-profile-stats-context";
 import { formatMatchDuration } from "@/src/features/profile/utils/duration-formatter";
 import AddTrainingSessionSheet from "@/src/features/training/components/add-training-session-sheet";
+import PendingTrainingBanner from "@/src/features/training/components/pending-training-banner";
 import { useTrainingSessions } from "@/src/features/training/hooks/use-training-sessions";
 import { colors } from "@/src/lib/colors";
 import {
@@ -24,11 +25,14 @@ export default function ProfileQuickStats() {
   const { quickStats, isFetching, error } = useProfileStatsContext();
   const {
     totalTrainingSeconds,
+    pendingOccurrences,
     setups,
     activeSetupId,
     isSubmitting,
     error: trainingError,
     addSession,
+    confirmPendingOccurrence,
+    dismissPendingOccurrence,
   } = useTrainingSessions(profile?.id);
   const [isTrainingSheetOpen, setIsTrainingSheetOpen] = useState(false);
   const QUICK_STATS = [
@@ -122,6 +126,12 @@ export default function ProfileQuickStats() {
               label={t("quickStats.training.totalVolume")}
               value={formatMatchDuration(totalTrainingSeconds)}
               isLast
+            />
+            <PendingTrainingBanner
+              occurrences={pendingOccurrences}
+              isSubmitting={isSubmitting}
+              onConfirm={confirmPendingOccurrence}
+              onDismiss={dismissPendingOccurrence}
             />
           </ProfileStatCard>
           <ProfileStatCard

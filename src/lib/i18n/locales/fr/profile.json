@@ -20,6 +20,11 @@
       "title": "Entraînement",
       "addButton": "+ Séance",
       "totalVolume": "Volume total",
+      "pending": {
+        "prompt": "Séance de {{day}} ({{duration}}) ?",
+        "confirm": "Oui",
+        "dismiss": "Non"
+      },
       "sheet": {
         "title": "Ajouter une séance",
         "subtitle": "Enregistre une séance pour suivre ton volume et l'usure de tes plaques",

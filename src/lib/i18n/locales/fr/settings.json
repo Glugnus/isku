@@ -6,5 +6,40 @@
   "language": {
     "label": "Langue",
     "modalTitle": "Choisir la langue"
+  },
+  "training": {
+    "label": "Mes entraînements",
+    "slotsCount_one": "{{count}} créneau",
+    "slotsCount_other": "{{count}} créneaux",
+    "none": "Aucun",
+    "sheet": {
+      "title": "Mes entraînements",
+      "subtitle": "Saison Septembre → Juin (pause été auto Juil–Août)",
+      "mySlots": "Mes créneaux",
+      "empty": "Aucun créneau récurrent configuré.",
+      "addTitle": "Ajouter un créneau",
+      "dayLabel": "Jour",
+      "startTimeLabel": "Heure de début",
+      "durationLabel": "Durée",
+      "addButton": "+ Ajouter le créneau"
+    },
+    "daysShort": {
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Mer",
+      "4": "Jeu",
+      "5": "Ven",
+      "6": "Sam",
+      "7": "Dim"
+    },
+    "daysFull": {
+      "1": "Lundi",
+      "2": "Mardi",
+      "3": "Mercredi",
+      "4": "Jeudi",
+      "5": "Vendredi",
+      "6": "Samedi",
+      "7": "Dimanche"
+    }
   }
 }

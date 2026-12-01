@@ -20,6 +20,11 @@
       "title": "Training",
       "addButton": "+ Session",
       "totalVolume": "Total volume",
+      "pending": {
+        "prompt": "{{day}} session ({{duration}})?",
+        "confirm": "Yes",
+        "dismiss": "No"
+      },
       "sheet": {
         "title": "Add training session",
         "subtitle": "Log a session to track your volume and rubber wear",
