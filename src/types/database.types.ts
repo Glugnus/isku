@@ -326,6 +326,51 @@ export type Database = {
           },
         ];
       };
+      training_sessions: {
+        Row: {
+          id: string;
+          profile_id: string;
+          gear_setup_id: string | null;
+          duration_seconds: number;
+          played_at: string;
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          gear_setup_id?: string | null;
+          duration_seconds: number;
+          played_at?: string;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          gear_setup_id?: string | null;
+          duration_seconds?: number;
+          played_at?: string;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_sessions_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "training_sessions_gear_setup_id_fkey";
+            columns: ["gear_setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

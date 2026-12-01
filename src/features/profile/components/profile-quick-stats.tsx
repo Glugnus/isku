@@ -4,15 +4,33 @@ import ProfileStatCard from "@/src/features/profile/components/profile-stat-card
 import ProfileStatRow from "@/src/features/profile/components/profile-stat-row";
 import { useProfileStatsContext } from "@/src/features/profile/hooks/use-profile-stats-context";
 import { formatMatchDuration } from "@/src/features/profile/utils/duration-formatter";
+import AddTrainingSessionSheet from "@/src/features/training/components/add-training-session-sheet";
+import { useTrainingSessions } from "@/src/features/training/hooks/use-training-sessions";
 import { colors } from "@/src/lib/colors";
-import { Activity, Share2, Target, Trophy } from "lucide-react-native";
+import {
+  Activity,
+  Dumbbell,
+  Share2,
+  Target,
+  Trophy,
+} from "lucide-react-native";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 export default function ProfileQuickStats() {
   const { t } = useTranslation("profile");
   const { profile } = useAuthContext();
   const { quickStats, isFetching, error } = useProfileStatsContext();
+  const {
+    totalTrainingSeconds,
+    setups,
+    activeSetupId,
+    isSubmitting,
+    error: trainingError,
+    addSession,
+  } = useTrainingSessions(profile?.id);
+  const [isTrainingSheetOpen, setIsTrainingSheetOpen] = useState(false);
   const QUICK_STATS = [
     {
       id: "wins",
@@ -56,19 +74,9 @@ export default function ProfileQuickStats() {
       value: quickStats?.setsWon.toString(),
     },
     {
-      id: "pending",
-      label: t("quickStats.global.pendingMatches"),
-      value: quickStats?.pending.toString(),
-    },
-    {
       id: "totalMatchTime",
       label: t("quickStats.global.totalMatchTime"),
       value: formatMatchDuration(quickStats?.totalMatchDurationSeconds),
-    },
-    {
-      id: "avgMatchDuration",
-      label: t("quickStats.global.avgMatchDuration"),
-      value: formatMatchDuration(quickStats?.avgMatchDurationSeconds),
     },
   ];
 
@@ -97,6 +105,26 @@ export default function ProfileQuickStats() {
             ))}
           </View>
           <ProfileStatCard
+            title={t("quickStats.training.title")}
+            icon={<Dumbbell size={24} color={colors.primary} />}
+            headerAction={
+              <Pressable
+                onPress={() => setIsTrainingSheetOpen(true)}
+                className="px-3 py-1.5 rounded-full bg-primary/15 border border-primary/40 active:opacity-75"
+              >
+                <Text className="text-primary font-oswald text-xs uppercase">
+                  {t("quickStats.training.addButton")}
+                </Text>
+              </Pressable>
+            }
+          >
+            <ProfileStatRow
+              label={t("quickStats.training.totalVolume")}
+              value={formatMatchDuration(totalTrainingSeconds)}
+              isLast
+            />
+          </ProfileStatCard>
+          <ProfileStatCard
             title={t("quickStats.global.title")}
             icon={<Target size={24} color={colors.primary} />}
           >
@@ -109,10 +137,23 @@ export default function ProfileQuickStats() {
               />
             ))}
           </ProfileStatCard>
+          <AddTrainingSessionSheet
+            visible={isTrainingSheetOpen}
+            onClose={() => setIsTrainingSheetOpen(false)}
+            setups={setups}
+            defaultSetupId={activeSetupId}
+            isSubmitting={isSubmitting}
+            onSubmit={async (payload) => {
+              const ok = await addSession(payload);
+              if (ok) setIsTrainingSheetOpen(false);
+            }}
+          />
         </>
       )}
-      {error && (
-        <Text className="text-danger text-center text-xs">{error}</Text>
+      {(error || trainingError) && (
+        <Text className="text-danger text-center text-xs">
+          {error ?? trainingError}
+        </Text>
       )}
     </>
   );
