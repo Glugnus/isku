@@ -4,6 +4,7 @@ import LanguageSettingItem from "@/src/features/settings/components/language-set
 import SettingFooter from "@/src/features/settings/components/setting-footer";
 import SettingSection from "@/src/features/settings/components/setting-section";
 import SignOutSettingItem from "@/src/features/settings/components/sign-out-setting-item";
+import TrainingScheduleSettingItem from "@/src/features/training/components/training-schedule-setting-item";
 import { useTranslation } from "react-i18next";
 
 export default function SettingsPage() {
@@ -12,6 +13,7 @@ export default function SettingsPage() {
     <ScreenLayout scrollable>
       <SettingSection title={t("sections.preference")}>
         <LanguageSettingItem />
+        <TrainingScheduleSettingItem />
       </SettingSection>
       <SettingSection title={t("sections.account")}>
         <SignOutSettingItem />

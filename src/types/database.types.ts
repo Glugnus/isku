@@ -331,6 +331,7 @@ export type Database = {
           id: string;
           profile_id: string;
           gear_setup_id: string | null;
+          schedule_id: string | null;
           duration_seconds: number;
           played_at: string;
           notes: string | null;
@@ -340,6 +341,7 @@ export type Database = {
           id?: string;
           profile_id: string;
           gear_setup_id?: string | null;
+          schedule_id?: string | null;
           duration_seconds: number;
           played_at?: string;
           notes?: string | null;
@@ -349,6 +351,7 @@ export type Database = {
           id?: string;
           profile_id?: string;
           gear_setup_id?: string | null;
+          schedule_id?: string | null;
           duration_seconds?: number;
           played_at?: string;
           notes?: string | null;
@@ -367,6 +370,48 @@ export type Database = {
             columns: ["gear_setup_id"];
             isOneToOne: false;
             referencedRelation: "gear_setups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "training_sessions_schedule_id_fkey";
+            columns: ["schedule_id"];
+            isOneToOne: false;
+            referencedRelation: "training_schedules";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      training_schedules: {
+        Row: {
+          id: string;
+          profile_id: string;
+          day_of_week: number;
+          start_time: string;
+          duration_minutes: number;
+          is_active: boolean;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          day_of_week: number;
+          start_time: string;
+          duration_minutes: number;
+          is_active?: boolean;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          day_of_week?: number;
+          start_time?: string;
+          duration_minutes?: number;
+          is_active?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_schedules_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
