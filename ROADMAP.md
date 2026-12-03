@@ -46,20 +46,14 @@ Ce document retrace la vision produit, les jalons de développement et les persp
 - [x] **Chronométrage & Précision du Temps de Jeu (Modes Arbitre & Rapide)** :
   - **Chronomètre en direct (Mode Arbitre)** : Affichage et suivi du temps de match effectif en direct pendant l'arbitrage (avec gestion des pauses / temps morts et reprise).
   - **Saisie de la durée (Mode Rapide)** : Ajout d'un champ de saisie (input) du temps de jeu lors de l'enregistrement rapide d'un match (essentiel pour fiabiliser le cumul d'heures et le calcul d'usure du matériel).
-- [ ] **Viralité & Affiliation passive** :
+- [x] **Suivi des Entraînements & Stats Profil v2** :
+  - Ajout de séances ponctuelles (+ incrémentation auto des heures matériel) et planning récurrent hebdomadaire (Septembre → Juin) avec filet de sécurité in-app.
+  - Statistiques de temps de jeu (chrono), sets gagnés, moyennes de sets V/D et filtre global par Setup dans le Profil.
+- [x] **Viralité (Setup sur la Story)** :
   - **Setup sur la Story** : Incrustation automatique du matériel utilisé au bas de la Story partagée (style Strava).
-  - Premiers liens affiliés passifs ("Racheter mes revêtements / mon équipement").
-- [ ] **Système de Notifications** :
+- [x] **Système de Notifications** :
   - Notifications locales programmées (rappels d'entraînements hebdomadaires, match planifié).
   - Notifications de réengagement après inactivité.
-- [ ] **Site Web & Référencement (Post-validation Stores)** :
-  - Intégration des liens officiels et badges de téléchargement vers l'App Store et le Google Play Store sur [isku-app.fr](https://isku-app.fr).
-  - QR Code dynamique de téléchargement direct pour les visiteurs sur ordinateur.
-  - Configuration SEO : génération du `sitemap.xml`, `robots.txt` et soumission dans la Google Search Console pour indexation du domaine.
-- [ ] **Conformité & Optimisations Android (Recommandations Google Play)** :
-  - **Optimisation du code DEX / Obscurcissement (R8/ProGuard)** : Évaluer l'activation de ProGuard dans la configuration de build Android pour dépasser le seuil d'obscurcissement et réduire la taille du binaire.
-  - **Affichage Bord à Bord (Edge-to-Edge)** : Anticiper la mise à jour des insets d'Android 15 via les futures versions d'Expo (échéance Google : février 2027).
-  - **Compatibilité Grands Écrans & Pliables (Android 16)** : Réfléchir à l'adaptation de l'orientation ou au responsive sur tablettes/foldables si nécessaire.
 
 ### 👥 V1.2 — Réseau & Partenaires de Jeu (Social & Profils Connectés)
 
@@ -100,6 +94,14 @@ Ce document retrace la vision produit, les jalons de développement et les persp
     - _Tennis / Badminton_ : Cadre, type de cordage, jauge, tension en kg (et conversion lbs).
     - _Padel / Pickleball_ : Modèle de pala/paddle, forme, type de mousse EVA / surface grit.
 - [ ] Profil sportif adaptatif (sélection du sport par défaut, filtres par discipline).
+- [ ] **Site Web & Référencement (Post-validation Stores)** :
+  - Intégration des liens officiels et badges de téléchargement vers l'App Store et le Google Play Store sur [isku-app.fr](https://isku-app.fr).
+  - QR Code dynamique de téléchargement direct pour les visiteurs sur ordinateur.
+  - Configuration SEO : génération du `sitemap.xml`, `robots.txt` et soumission dans la Google Search Console pour indexation du domaine.
+- [ ] **Conformité & Optimisations Android (Recommandations Google Play)** :
+  - **Optimisation du code DEX / Obscurcissement (R8/ProGuard)** : Évaluer l'activation de ProGuard dans la configuration de build Android pour dépasser le seuil d'obscurcissement et réduire la taille du binaire.
+  - **Affichage Bord à Bord (Edge-to-Edge)** : Anticiper la mise à jour des insets d'Android 15 via les futures versions d'Expo (échéance Google : février 2027).
+  - **Compatibilité Grands Écrans & Pliables (Android 16)** : Réfléchir à l'adaptation de l'orientation ou au responsive sur tablettes/foldables si nécessaire.
 
 ---
 
