@@ -1,4 +1,3 @@
-import { expo } from "@/app.json";
 import {
   LoginFormValues,
   RegisterFormValues,
@@ -58,18 +57,17 @@ export const onAuthStateChange = (
   };
 };
 
-export const signInWithOAuth = async (provider: Provider) => {
-  const { data, error } = await supabase.auth.signInWithOAuth({
+export const signInWithIdToken = async (
+  provider: Provider,
+  idToken: string,
+  nonce?: string,
+) => {
+  const { error } = await supabase.auth.signInWithIdToken({
     provider: provider,
-    options: {
-      redirectTo: `${expo.scheme}://${provider}-auth`,
-      queryParams: { prompt: "consent" },
-      skipBrowserRedirect: true,
-    },
+    token: idToken,
+    nonce,
   });
-  if (error || !data.url)
-    throw new Error(error?.message || "Impossible de récupérer l'URL OAuth");
-  return data.url;
+  if (error) throw new Error(error?.message);
 };
 
 export const setSession = async (
@@ -122,4 +120,10 @@ export const updateUserPassword = async ({
 }) => {
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) throw new Error(error.message);
+};
+
+export const deleteUser = async () => {
+  const { error } = await supabase.rpc("delete_user");
+  if (error) throw new Error(error.message);
+  else await signOut();
 };

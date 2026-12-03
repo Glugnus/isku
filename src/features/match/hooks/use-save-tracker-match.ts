@@ -1,14 +1,28 @@
+import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
+import {
+  getActiveGearSetupId,
+  incrementGearPlayTime,
+} from "@/src/features/gear/api/gear-api";
+import {
+  cancelMatchNotifications,
+  scheduleShareMatchNotification,
+} from "@/src/features/notifications/utils/match-notifications";
 import {
   createPointsMatch,
   createSetsMatch,
   updateMatch,
+  updateParticipantGear,
 } from "@/src/features/match/api/matches-api";
 import { useMatchStore } from "@/src/features/match/store/use-match-store";
 import { router } from "expo-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useSaveTrackerMatch = () => {
-  const { sets, points, match, updateMatchStatus } = useMatchStore();
+  const { t } = useTranslation("match");
+  const { profile } = useAuthContext();
+  const { sets, points, match, updateMatchStatus, pauseTimer } =
+    useMatchStore();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -35,8 +49,25 @@ export const useSaveTrackerMatch = () => {
             type: p.actionType,
           })),
         );
+        const durationSeconds = pauseTimer();
+        if (profile?.id) {
+          const activeGearSetupId = await getActiveGearSetupId(profile.id);
+          if (activeGearSetupId) {
+            await updateParticipantGear(
+              match.id.toString(),
+              profile.id,
+              activeGearSetupId,
+            );
+            await incrementGearPlayTime(activeGearSetupId, durationSeconds);
+          }
+        }
         await updateMatch(match.id.toString(), {
           status: "completed",
+          duration_seconds: durationSeconds > 0 ? durationSeconds : null,
+        });
+        void cancelMatchNotifications(match.id.toString());
+        void scheduleShareMatchNotification({
+          matchId: match.id.toString(),
         });
         updateMatchStatus("completed");
         router.replace({
@@ -44,7 +75,7 @@ export const useSaveTrackerMatch = () => {
           params: { id: match.id },
         });
       } catch (err) {
-        setSaveError("Erreur lors de l'enregistrement des sets");
+        setSaveError(t("errors.saveSets"));
         console.log(err);
       } finally {
         setIsSaving(false);

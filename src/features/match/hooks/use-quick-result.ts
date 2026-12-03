@@ -1,6 +1,16 @@
+import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
+import {
+  getActiveGearSetupId,
+  incrementGearPlayTime,
+} from "@/src/features/gear/api/gear-api";
+import {
+  cancelMatchNotifications,
+  scheduleShareMatchNotification,
+} from "@/src/features/notifications/utils/match-notifications";
 import {
   createSetsMatch,
   updateMatch,
+  updateParticipantGear,
 } from "@/src/features/match/api/matches-api";
 import { SPORTS_RULES } from "@/src/features/match/constants/sports-rules";
 import { useFetchMatch } from "@/src/features/match/hooks/use-fetch-match";
@@ -8,10 +18,14 @@ import { PlayerKey } from "@/src/features/match/types/match.types";
 import { calculateQuickResult } from "@/src/features/match/utils/quick-result-calculator";
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useQuickResult = (matchId: string) => {
+  const { t } = useTranslation("match");
+  const { profile } = useAuthContext();
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [durationMinutes, setDurationMinutes] = useState("");
   const [scoreSets, setScoreSets] = useState<{ p1: string; p2: string }[]>([
     { p1: "", p2: "" },
   ]);
@@ -75,6 +89,7 @@ export const useQuickResult = (matchId: string) => {
   const handleSaveMatchResult = async () => {
     if (matchResult.isMatchOver) {
       setIsSaving(true);
+      setSaveError(null);
       try {
         await createSetsMatch(
           scoreSets.map((set, index) => ({
@@ -84,12 +99,37 @@ export const useQuickResult = (matchId: string) => {
             set_number: index + 1,
           })),
         );
+        const parsedMinutes = parseInt(durationMinutes, 10);
+        const durationSeconds =
+          !Number.isNaN(parsedMinutes) && parsedMinutes > 0
+            ? parsedMinutes * 60
+            : 0;
+
+        if (profile?.id) {
+          const activeGearSetupId = await getActiveGearSetupId(profile.id);
+          if (activeGearSetupId) {
+            await updateParticipantGear(
+              matchId.toString(),
+              profile.id,
+              activeGearSetupId,
+            );
+            if (durationSeconds > 0) {
+              await incrementGearPlayTime(activeGearSetupId, durationSeconds);
+            }
+          }
+        }
         await updateMatch(matchId.toString(), {
           status: "completed",
+          duration_seconds: durationSeconds > 0 ? durationSeconds : null,
+        });
+        void cancelMatchNotifications(matchId.toString());
+        void scheduleShareMatchNotification({
+          matchId: matchId.toString(),
+          opponentName: players.find((p) => p.id === "p2")?.name,
         });
         router.back();
       } catch (err) {
-        setSaveError("Erreur lors de l'enregistrement des sets");
+        setSaveError(t("errors.saveSets"));
         console.log(err);
       } finally {
         setIsSaving(false);
@@ -108,5 +148,7 @@ export const useQuickResult = (matchId: string) => {
     players,
     handleUndo,
     handleSaveMatchResult,
+    durationMinutes,
+    setDurationMinutes,
   };
 };

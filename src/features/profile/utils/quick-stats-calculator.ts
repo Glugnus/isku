@@ -11,6 +11,10 @@ export const calculateProfileQuickstats = (matchesData: ProfileMatchData) => {
         winRate: 0,
         pending: 0,
         setsPlayed: 0,
+        setsWon: 0,
+        setsWinRate: 0,
+        totalMatchDurationSeconds: 0,
+        avgMatchDurationSeconds: null as number | null,
       },
     };
 
@@ -19,18 +23,34 @@ export const calculateProfileQuickstats = (matchesData: ProfileMatchData) => {
   );
 
   const matchesPlayed = completedMatches.length;
-  const wins = completedMatches.filter((match) => {
-    const { p1SetsWon, p2SetsWon } = calculateMatchScore(
-      match.matches?.match_sets ?? [],
-    );
-    const winnerPlayer = p1SetsWon > p2SetsWon ? "p1" : "p2";
-    const profileTeam = match.team === 1 ? "p1" : "p2";
-    return profileTeam === winnerPlayer;
-  }).length;
+  let wins = 0;
+  let setsWon = 0;
+  let setsPlayed = 0;
+  let totalMatchDurationSeconds = 0;
+  let timedMatchesCount = 0;
 
-  const setsPlayed = completedMatches.reduce((acc, match) => {
-    return acc + (match.matches?.match_sets?.length || 0);
-  }, 0);
+  for (const match of completedMatches) {
+    const sets = match.matches?.match_sets ?? [];
+    const { p1SetsWon, p2SetsWon } = calculateMatchScore(sets);
+    const isTeam1 = match.team === 1;
+    const profileSetsWon = isTeam1 ? p1SetsWon : p2SetsWon;
+    const opponentSetsWon = isTeam1 ? p2SetsWon : p1SetsWon;
+
+    if (profileSetsWon > opponentSetsWon) wins += 1;
+    setsWon += profileSetsWon;
+    setsPlayed += sets.length;
+
+    const duration = match.matches?.duration_seconds;
+    if (duration != null && duration > 0) {
+      totalMatchDurationSeconds += duration;
+      timedMatchesCount += 1;
+    }
+  }
+
+  const avgMatchDurationSeconds =
+    timedMatchesCount > 0
+      ? Math.round(totalMatchDurationSeconds / timedMatchesCount)
+      : null;
 
   return {
     quickStats: {
@@ -40,6 +60,10 @@ export const calculateProfileQuickstats = (matchesData: ProfileMatchData) => {
       winRate: matchesPlayed > 0 ? Math.round((wins / matchesPlayed) * 100) : 0,
       pending: matchesData.length - completedMatches.length,
       setsPlayed,
+      setsWon,
+      setsWinRate: setsPlayed > 0 ? Math.round((setsWon / setsPlayed) * 100) : 0,
+      totalMatchDurationSeconds,
+      avgMatchDurationSeconds,
     },
   };
 };

@@ -1,4 +1,5 @@
 import { MatchPoint } from "@/src/features/match/types/match.types";
+import { calculateMatchScore } from "@/src/features/match/utils/score-calculator";
 import {
   calculateLongestStreak,
   calculateMaxDeficitOvercome,
@@ -28,11 +29,22 @@ export const calculateProfilePerformanceStats = (
         longestStreak: 0,
         maxDeficit: 0,
         pointsPlayed: 0,
+        longestMatchSeconds: null as number | null,
+        avgSetDurationSeconds: null as number | null,
+        avgSetsPerWin: null as number | null,
+        avgSetsPerLoss: null as number | null,
       },
     };
   let maxLead = 0;
   let longestStreak = 0;
   let maxDeficit = 0;
+  let longestMatchSeconds = 0;
+  let totalTimedDurationSeconds = 0;
+  let totalTimedSets = 0;
+  let winMatchesCount = 0;
+  let winSetsTotal = 0;
+  let lossMatchesCount = 0;
+  let lossSetsTotal = 0;
 
   const completedMatches = matchesData.filter(
     (match) => match.matches?.status === "completed",
@@ -80,10 +92,35 @@ export const calculateProfilePerformanceStats = (
     pointsPlayed.length > 0 ? Math.round((ufe / pointsPlayed.length) * 100) : 0;
 
   for (const match of completedMatches) {
-    const matchPoints: MatchPoint[] = (match.matches?.match_sets ?? [])
+    const sets = match.matches?.match_sets ?? [];
+    const { p1SetsWon, p2SetsWon } = calculateMatchScore(sets);
+    const isTeam1 = match.team === 1;
+    const profileSetsWon = isTeam1 ? p1SetsWon : p2SetsWon;
+    const opponentSetsWon = isTeam1 ? p2SetsWon : p1SetsWon;
+
+    if (sets.length > 0) {
+      if (profileSetsWon > opponentSetsWon) {
+        winMatchesCount += 1;
+        winSetsTotal += sets.length;
+      } else if (opponentSetsWon > profileSetsWon) {
+        lossMatchesCount += 1;
+        lossSetsTotal += sets.length;
+      }
+    }
+
+    const duration = match.matches?.duration_seconds;
+    if (duration != null && duration > 0) {
+      longestMatchSeconds = Math.max(longestMatchSeconds, duration);
+      if (sets.length > 0) {
+        totalTimedDurationSeconds += duration;
+        totalTimedSets += sets.length;
+      }
+    }
+
+    const matchPoints: MatchPoint[] = [...sets]
       .sort((a, b) => a.set_number - b.set_number)
       .flatMap((set) =>
-        (set.match_points ?? [])
+        [...(set.match_points ?? [])]
           .sort((a, b) => a.point_number - b.point_number)
           .map((point) => ({
             setNumber: set.set_number,
@@ -127,6 +164,20 @@ export const calculateProfilePerformanceStats = (
       maxLead,
       longestStreak,
       maxDeficit,
+      longestMatchSeconds:
+        longestMatchSeconds > 0 ? longestMatchSeconds : null,
+      avgSetDurationSeconds:
+        totalTimedSets > 0
+          ? Math.round(totalTimedDurationSeconds / totalTimedSets)
+          : null,
+      avgSetsPerWin:
+        winMatchesCount > 0
+          ? Math.round((winSetsTotal / winMatchesCount) * 10) / 10
+          : null,
+      avgSetsPerLoss:
+        lossMatchesCount > 0
+          ? Math.round((lossSetsTotal / lossMatchesCount) * 10) / 10
+          : null,
     },
   };
 };

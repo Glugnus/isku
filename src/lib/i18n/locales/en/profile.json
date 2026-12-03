@@ -1,0 +1,80 @@
+{
+  "tabs": {
+    "overview": "Overview",
+    "statistics": "Stats"
+  },
+  "header": {
+    "usernameFallback": "My profile"
+  },
+  "editUsernameModal": {
+    "title": "Edit username",
+    "placeholder": "New username"
+  },
+  "quickStats": {
+    "cards": {
+      "wins": "Wins",
+      "winRate": "Win rate",
+      "stories": "Stories"
+    },
+    "training": {
+      "title": "Training",
+      "addButton": "+ Session",
+      "totalVolume": "Total volume",
+      "pending": {
+        "prompt": "{{day}} session ({{duration}})?",
+        "confirm": "Yes",
+        "dismiss": "No"
+      },
+      "sheet": {
+        "title": "Add training session",
+        "subtitle": "Log a session to track your volume and rubber wear",
+        "durationLabel": "Session duration",
+        "customDurationPlaceholder": "Custom duration (minutes)",
+        "setupLabel": "Racket used",
+        "noSetup": "None",
+        "submit": "Save session"
+      }
+    },
+    "global": {
+      "title": "Overall record",
+      "completedMatches": "Completed matches",
+      "lostMatches": "Matches lost",
+      "setsPlayed": "Sets played",
+      "setsWon": "Sets won",
+      "pendingMatches": "Pending matches",
+      "totalMatchTime": "Total match time",
+      "avgMatchDuration": "Avg match duration"
+    }
+  },
+  "stats": {
+    "setupFilter": {
+      "all": "All setups"
+    },
+    "service": {
+      "title": "Serve & return",
+      "ownServe": "On own serve",
+      "return": "On return"
+    },
+    "performance": {
+      "title": "Performance",
+      "winners": "Winners",
+      "unforcedErrors": "Unforced errors",
+      "maxLead": "Biggest lead",
+      "longestStreak": "Longest streak (points)",
+      "maxDeficit": "Max deficit overcome",
+      "longestMatch": "Longest match",
+      "avgSetDuration": "Avg set duration",
+      "avgSetsPerWin": "Avg sets / win",
+      "avgSetsPerLoss": "Avg sets / loss"
+    }
+  },
+  "avatar": {
+    "permissionTitle": "Permission required",
+    "permissionMessage": "We need your permission to access your photos."
+  },
+  "errors": {
+    "fetchMatchData": "Error while retrieving match data",
+    "updateUsername": "Error while updating username",
+    "uploadAvatar": "Error while uploading avatar"
+  }
+}

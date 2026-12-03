@@ -1,8 +1,9 @@
 {
   "expo": {
+    "backgroundColor": "#0A0B14",
     "name": "isku",
     "slug": "isku",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "isku",
@@ -10,12 +11,13 @@
     "ios": {
       "bundleIdentifier": "com.isku.app",
       "supportsTablet": true,
-      "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
+      "backgroundColor": "#0A0B14",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -38,9 +40,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#0A0B14",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#0A0B14"
           }
         }
       ],
@@ -49,11 +51,19 @@
         {
           "photosPermission": "The app accesses your photos to let you share them with your friends.",
           "colors": {
-            "cropToolbarColor": "#000000"
+            "cropToolbarColor": "#0A0B14",
+            "cropToolbarIconColor": "#FFFFFF",
+            "cropBackButtonIconColor": "#FFFFFF",
+            "cropToolbarActionTextColor": "#FFFFFF",
+            "cropBackgroundColor": "#0A0B14"
           },
           "dark": {
             "colors": {
-              "cropToolbarColor": "#000000"
+              "cropToolbarColor": "#0A0B14",
+              "cropToolbarIconColor": "#FFFFFF",
+              "cropBackButtonIconColor": "#FFFFFF",
+              "cropToolbarActionTextColor": "#FFFFFF",
+              "cropBackgroundColor": "#0A0B14"
             }
           }
         }
@@ -64,7 +74,11 @@
       "expo-status-bar",
       "expo-web-browser",
       "@react-native-community/datetimepicker",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-localization",
+      "@react-native-google-signin/google-signin",
+      "expo-apple-authentication",
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,

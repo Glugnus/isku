@@ -66,6 +66,19 @@ export const updateParticipantsMatch = async (
   );
 };
 
+export const updateParticipantGear = async (
+  matchId: string,
+  profileId: string,
+  gearSetupId: string,
+) => {
+  const { error } = await supabase
+    .from("match_participants")
+    .update({ gear_setup_id: gearSetupId })
+    .eq("match_id", matchId)
+    .eq("profile_id", profileId);
+  if (error) throw new Error(error.message);
+};
+
 export const deleteMatch = async (matchId: string) => {
   const { error } = await supabase.from("matches").delete().eq("id", matchId);
   if (error) throw new Error(error.message);
@@ -126,6 +139,14 @@ export const getMatchDetails = async (matchId: string) => {
         *,
         profiles(
           username
+        ),
+        gear_setups(
+          name,
+          gear_components(
+            slot,
+            name,
+            unmounted_at
+          )
         )
       ),
       match_sets(

@@ -1,0 +1,132 @@
+{
+  "header": {
+    "status": {
+      "active": "Active",
+      "backup": "Backup",
+      "archived": "Archived",
+      "empty": "No setup"
+    }
+  },
+  "setupStatus": {
+    "title": "Setup Status"
+  },
+  "aiBanner": {
+    "title": "AI Advisor",
+    "description": "Is your current setup really adapted to your game?",
+    "comingSoon": "Coming soon"
+  },
+  "emptyState": {
+    "title": "Your bag is empty",
+    "description": "Assemble your first racket in 3 quick steps (Blade, Forehand, Backhand) to track the wear of your rubbers and your match statistics.",
+    "button": "+ Add my first setup"
+  },
+  "switcher": {
+    "title": "My Bag",
+    "subtitle": "Select a racket or change its status",
+    "status": {
+      "active": "★ Active (Match)",
+      "backup": "Backup",
+      "archived": "Archived"
+    },
+    "addSetup": "Add a new setup"
+  },
+  "bladeForm": {
+    "title": {
+      "create": "Choose your Blade",
+      "edit": "My Blade"
+    },
+    "stepTitle": "New Setup • Step 1/3 (Blade)",
+    "model": {
+      "label": "1. BLADE MODEL",
+      "placeholder": "Ex: Butterfly Viscaria, Timo Boll ALC..."
+    },
+    "speed": {
+      "label": "2. SPEED CATEGORY"
+    },
+    "handle": {
+      "label": "3. HANDLE TYPE",
+      "options": {
+        "FL": "Flared",
+        "ST": "Straight",
+        "AN": "Anatomic",
+        "CP": "Penhold"
+      }
+    },
+    "age": {
+      "label": "4. HOW LONG HAVE YOU PLAYED WITH THIS BLADE?",
+      "options": {
+        "new": "New",
+        "under6m": "< 6 mo",
+        "1y": "~1 yr",
+        "over2y": "+2 yrs"
+      }
+    },
+    "weight": {
+      "label": "TOTAL RACKET WEIGHT (G) — OPTIONAL",
+      "placeholder": "Not set (ex: 184)"
+    },
+    "actions": {
+      "nextStep": "Next: My Forehand (2/3) →",
+      "save": "Save blade"
+    }
+  },
+  "rubberForm": {
+    "title": {
+      "forehand": "My Forehand",
+      "backhand": "My Backhand"
+    },
+    "stepTitle": {
+      "forehand": "New Setup • Step 2/3 (Forehand)",
+      "backhand": "New Setup • Step 3/3 (Backhand)"
+    },
+    "copyForehand": "Copy my Forehand ({{name}} • {{thickness}})",
+    "model": {
+      "label": "1. RUBBER MODEL",
+      "placeholder": "Ex: Tenergy 05, Vega Pro..."
+    },
+    "type": {
+      "label": "2. RUBBER TYPE",
+      "options": {
+        "inverted": "Inverted",
+        "hybrid": "Hybrid",
+        "short_pips": "Short pips",
+        "long_pips": "Long pips",
+        "anti": "Anti-spin"
+      }
+    },
+    "color": {
+      "label": "3. RUBBER COLOR",
+      "options": {
+        "black": "Black",
+        "red": "Red",
+        "blue": "Blue",
+        "green": "Green"
+      }
+    },
+    "thickness": {
+      "label": "4. SPONGE THICKNESS (MM)",
+      "placeholder": "Ex: 2.1, 1.8, 0.5..."
+    },
+    "age": {
+      "label": "5. GLUED SINCE WHEN?",
+      "options": {
+        "new": "New",
+        "1m": "~1 mo",
+        "3m": "~3 mos",
+        "6m+": "+6 mos"
+      }
+    },
+    "actions": {
+      "nextStep": "Next: My Backhand (3/3) →",
+      "createSetup": "Assemble and create setup ✓",
+      "update": "Save changes",
+      "replace": "Replace rubber (archive current)"
+    }
+  },
+  "validation": {
+    "bladeNameRequired": "Blade name is required",
+    "rubberNameRequired": "Rubber name is required",
+    "weightInvalid": "Invalid weight (between 50 and 300g)",
+    "thicknessInvalid": "Invalid thickness (ex: 1.8, 2.1, OX or Max)"
+  }
+}

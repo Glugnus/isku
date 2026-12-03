@@ -48,6 +48,7 @@ export type Database = {
           status: "planned" | "ongoing" | "completed";
           location: string | null;
           scheduled_at: string | null;
+          duration_seconds: number | null;
         };
         Insert: {
           id?: string;
@@ -60,6 +61,7 @@ export type Database = {
           status?: "planned" | "ongoing" | "completed";
           location?: string | null;
           scheduled_at?: string | null;
+          duration_seconds?: number | null;
         };
         Update: {
           id?: string;
@@ -72,6 +74,7 @@ export type Database = {
           status?: "planned" | "ongoing" | "completed";
           location?: string | null;
           scheduled_at?: string | null;
+          duration_seconds?: number | null;
         };
         Relationships: [
           {
@@ -92,6 +95,7 @@ export type Database = {
           profile_id: string | null;
           guest_name: string | null;
           team: number;
+          gear_setup_id: string | null;
         };
         Insert: {
           id?: never;
@@ -101,6 +105,7 @@ export type Database = {
           profile_id?: string | null;
           guest_name?: string | null;
           team?: number;
+          gear_setup_id?: string | null;
         };
         Update: {
           id?: never;
@@ -110,6 +115,7 @@ export type Database = {
           profile_id?: string | null;
           guest_name?: string | null;
           team?: number;
+          gear_setup_id?: string | null;
         };
         Relationships: [
           {
@@ -124,6 +130,13 @@ export type Database = {
             columns: ["profile_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "match_participants_gear_setup_id_fkey";
+            columns: ["gear_setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
             referencedColumns: ["id"];
           },
         ];
@@ -207,6 +220,202 @@ export type Database = {
           },
         ];
       };
+      gear_setups: {
+        Row: {
+          id: string;
+          profile_id: string;
+          sport: string;
+          name: string;
+          status: "active" | "backup" | "archived";
+          weight_grams: number | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          sport?: string;
+          name?: string;
+          status?: "active" | "backup" | "archived";
+          weight_grams?: number | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          sport?: string;
+          name?: string;
+          status?: "active" | "backup" | "archived";
+          weight_grams?: number | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "gear_setups_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      gear_components: {
+        Row: {
+          id: string;
+          setup_id: string;
+          slot: "blade" | "forehand" | "backhand" | string;
+          name: string;
+          speed_category: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness: string | null;
+          color: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at: string;
+          play_time_seconds: number;
+          unmounted_at: string | null;
+          unmount_reason: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          setup_id: string;
+          slot: "blade" | "forehand" | "backhand" | string;
+          name?: string;
+          speed_category?: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type?: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type?: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness?: string | null;
+          color?: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at?: string;
+          play_time_seconds?: number;
+          unmounted_at?: string | null;
+          unmount_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          setup_id?: string;
+          slot?: "blade" | "forehand" | "backhand" | string;
+          name?: string;
+          speed_category?: "DEF" | "ALL-" | "ALL" | "ALL+" | "OFF-" | "OFF" | "OFF+" | null;
+          handle_type?: "FL" | "ST" | "AN" | "CP" | null;
+          rubber_type?: "inverted" | "hybrid" | "short_pips" | "long_pips" | "anti" | null;
+          thickness?: string | null;
+          color?: "black" | "red" | "blue" | "green" | "pink" | "purple" | null;
+          installed_at?: string;
+          play_time_seconds?: number;
+          unmounted_at?: string | null;
+          unmount_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "gear_components_setup_id_fkey";
+            columns: ["setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      training_sessions: {
+        Row: {
+          id: string;
+          profile_id: string;
+          gear_setup_id: string | null;
+          schedule_id: string | null;
+          duration_seconds: number;
+          played_at: string;
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          gear_setup_id?: string | null;
+          schedule_id?: string | null;
+          duration_seconds: number;
+          played_at?: string;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          gear_setup_id?: string | null;
+          schedule_id?: string | null;
+          duration_seconds?: number;
+          played_at?: string;
+          notes?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_sessions_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "training_sessions_gear_setup_id_fkey";
+            columns: ["gear_setup_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_setups";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "training_sessions_schedule_id_fkey";
+            columns: ["schedule_id"];
+            isOneToOne: false;
+            referencedRelation: "training_schedules";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      training_schedules: {
+        Row: {
+          id: string;
+          profile_id: string;
+          day_of_week: number;
+          start_time: string;
+          duration_minutes: number;
+          is_active: boolean;
+        };
+        Insert: {
+          id?: string;
+          profile_id: string;
+          day_of_week: number;
+          start_time: string;
+          duration_minutes: number;
+          is_active?: boolean;
+        };
+        Update: {
+          id?: string;
+          profile_id?: string;
+          day_of_week?: number;
+          start_time?: string;
+          duration_minutes?: number;
+          is_active?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_schedules_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -216,6 +425,10 @@ export type Database = {
         Args: {
           user_id: string;
         };
+        Returns: undefined;
+      };
+      delete_user: {
+        Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
     };

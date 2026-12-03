@@ -21,9 +21,9 @@ Ce document retrace la vision produit, les jalons de développement et les persp
 - [x] **Génération de visuels & Stories** :
   - Export d'images récapitulatives prêtes à partager sur les réseaux sociaux (Instagram Stories, WhatsApp).
 - [x] **Conformité & Lancement Stores (Ajustements de validation)** :
-  - **Alerte Guideline Apple 3.1.1** : Conditionner l'affichage du bouton de soutien / pourboire (_Buy Me a Coffee_) pour éviter tout rejet (masqué sur mobile via feature flag ou activé uniquement sur le Web `Platform.OS === 'web'`).
-  - **Optimisation de l'appel au soutien** : Présentation du soutien au pic d'engagement (après une victoire ou lors de l'export d'une Story).
-  - Suivi de la validation des comptes Stores (gestion des testeurs Google Play / statut développeur).
+  - [x] **Alerte Guideline Apple 3.1.1** : Enlever la demande de soutien vers lien externe, non autorisé par apple.
+  - [x] Suivi de la validation des comptes Stores (gestion des testeurs Google Play / statut développeur).
+  - [x] **Conformité Guideline Apple 5.1.1(v) & 2.1 (Suppression de compte in-app)** : Intégration du bouton et du flux de suppression définitive du compte directement dans l'application (profil/paramètres), avec modale de confirmation et purge associée côté auth/données.
 
 ---
 
@@ -31,28 +31,49 @@ Ce document retrace la vision produit, les jalons de développement et les persp
 
 > **Objectif** : Élargir l'audience, amorcer la collecte de données matérielles sans complexité algorithmique et enrichir la viralité des Stories.
 
-- [ ] **Internationalisation (i18n)** :
+- [x] **Authentification Sociale Native (Google & Apple)** :
+  - Remplacement du flux OAuth web actuel par les flux natifs (Google One Tap / Credential Manager & Apple Authentication avec biométrie).
+  - Réduction drastique de la friction à l'inscription/connexion.
+  - Transition de l'environnement vers les Development Builds d'Expo (`expo-dev-client`) requise pour le SDK Google natif.
+- [x] **Internationalisation (i18n)** :
   - Support natif de l'Anglais et du Français.
   - Architecture modulaire facilitant l'ajout ultérieur d'autres langues (Espagnol, Allemand, Italien).
-- [ ] **Brique Matériel "Mon Sac / Mon Setup" (Préparation des données d'usure)** :
-  - Configuration du profil matériel par joueur :
-    - _Ping_ : Bois, Revêtements coup droit / revers, Épaisseurs de mousse.
-  - Association automatique du setup à chaque match joué.
-  - **Compteur automatique d'heures de jeu** par équipement pour accumuler la donnée d'usure dès les premiers mois.
-- [ ] **Viralité & Affiliation passive** :
+- [x] **Brique Matériel "Mon Sac / Mon Setup" (Socle V1.1)** _(spécifications détaillées dans [GEAR_ROADMAP.md](file:///c:/Users/perne/Documents/isku/GEAR_ROADMAP.md))_ :
+  - Modèle de données évolutif : Architecture modulaire `Sport -> Setup -> Components` (bois, revêtements CD/RV, épaisseurs, poids, statut actif/réserve/archivé).
+  - **Écran "Mon Sac" & Signature Visuelle Isku** : Vue éclatée (exploded view) façon blueprint technique SVG, carrousel de navigation et diagnostic rapide (poids, âge, heures, usure déclarative).
+  - **Association automatique aux matchs** : Sélection du setup lors de la préparation de match et historique immuable.
+  - **Compteur automatique d'heures de jeu** : Cumul automatique alimenté par le chronomètre live (Mode Arbitre) ou la durée saisie (Mode Rapide).
+- [x] **Chronométrage & Précision du Temps de Jeu (Modes Arbitre & Rapide)** :
+  - **Chronomètre en direct (Mode Arbitre)** : Affichage et suivi du temps de match effectif en direct pendant l'arbitrage (avec gestion des pauses / temps morts et reprise).
+  - **Saisie de la durée (Mode Rapide)** : Ajout d'un champ de saisie (input) du temps de jeu lors de l'enregistrement rapide d'un match (essentiel pour fiabiliser le cumul d'heures et le calcul d'usure du matériel).
+- [x] **Suivi des Entraînements & Stats Profil v2** :
+  - Ajout de séances ponctuelles (+ incrémentation auto des heures matériel) et planning récurrent hebdomadaire (Septembre → Juin) avec filet de sécurité in-app.
+  - Statistiques de temps de jeu (chrono), sets gagnés, moyennes de sets V/D et filtre global par Setup dans le Profil.
+- [x] **Viralité (Setup sur la Story)** :
   - **Setup sur la Story** : Incrustation automatique du matériel utilisé au bas de la Story partagée (style Strava).
-  - Premiers liens affiliés passifs ("Racheter mes revêtements / mon équipement").
-- [ ] **Système de Notifications** :
+- [x] **Système de Notifications** :
   - Notifications locales programmées (rappels d'entraînements hebdomadaires, match planifié).
   - Notifications de réengagement après inactivité.
-- [ ] **Site Web & Référencement (Post-validation Stores)** :
-  - Intégration des liens officiels et badges de téléchargement vers l'App Store et le Google Play Store sur [isku-app.fr](https://isku-app.fr).
-  - QR Code dynamique de téléchargement direct pour les visiteurs sur ordinateur.
-  - Configuration SEO : génération du `sitemap.xml`, `robots.txt` et soumission dans la Google Search Console pour indexation du domaine.
-- [ ] **Conformité & Optimisations Android (Recommandations Google Play)** :
-  - **Optimisation du code DEX / Obscurcissement (R8/ProGuard)** : Évaluer l'activation de ProGuard dans la configuration de build Android pour dépasser le seuil d'obscurcissement et réduire la taille du binaire.
-  - **Affichage Bord à Bord (Edge-to-Edge)** : Anticiper la mise à jour des insets d'Android 15 via les futures versions d'Expo (échéance Google : février 2027).
-  - **Compatibilité Grands Écrans & Pliables (Android 16)** : Réfléchir à l'adaptation de l'orientation ou au responsive sur tablettes/foldables si nécessaire.
+
+### 👥 V1.2 — Réseau & Partenaires de Jeu (Social & Profils Connectés)
+
+> **Objectif** : Activer l'effet de réseau en club, lier les joueurs entre eux et fluidifier la configuration des matchs grâce aux profils réels.
+
+- [ ] **Gestion des Profils & Système d'Amis** :
+  - Recherche d'utilisateurs (par identifiant unique / pseudo ou partage de QR code).
+  - Gestion des demandes d'amis (envoi, acceptation, liste d'amis).
+  - Consultation des profils amis : statistiques globales, matériel utilisé ("Mon Sac") et historique des matchs.
+- [ ] **Statistiques & Historique Matériel (V1.2)** :
+  - Métriques par setup : taux de victoire, sets gagnés, heures de jeu accumulées.
+  - Timeline du matériel (journal de bord chronologique des changements de revêtements/bois).
+  - Comparateur de setups (#01 vs #02).
+- [ ] **Sélection d'Amis dans la Préparation de Match** :
+  - Sélecteur d'adversaire hybride (saisie libre pour joueur occasionnel OU sélection rapide parmi la liste d'amis).
+  - Association du compte adverse à la rencontre pour alimenter les historiques respectifs.
+- [ ] **Synchronisation & Partage de Résultats** :
+  - Répercussion de la rencontre dans l'historique et les statistiques des deux joueurs.
+  - Notifications in-app de fin de match / résumé de confrontation.
+  - Mise à niveau des règles de sécurité des données (**Row Level Security - RLS** sur Supabase).
 
 ---
 
@@ -73,6 +94,14 @@ Ce document retrace la vision produit, les jalons de développement et les persp
     - _Tennis / Badminton_ : Cadre, type de cordage, jauge, tension en kg (et conversion lbs).
     - _Padel / Pickleball_ : Modèle de pala/paddle, forme, type de mousse EVA / surface grit.
 - [ ] Profil sportif adaptatif (sélection du sport par défaut, filtres par discipline).
+- [ ] **Site Web & Référencement (Post-validation Stores)** :
+  - Intégration des liens officiels et badges de téléchargement vers l'App Store et le Google Play Store sur [isku-app.fr](https://isku-app.fr).
+  - QR Code dynamique de téléchargement direct pour les visiteurs sur ordinateur.
+  - Configuration SEO : génération du `sitemap.xml`, `robots.txt` et soumission dans la Google Search Console pour indexation du domaine.
+- [ ] **Conformité & Optimisations Android (Recommandations Google Play)** :
+  - **Optimisation du code DEX / Obscurcissement (R8/ProGuard)** : Évaluer l'activation de ProGuard dans la configuration de build Android pour dépasser le seuil d'obscurcissement et réduire la taille du binaire.
+  - **Affichage Bord à Bord (Edge-to-Edge)** : Anticiper la mise à jour des insets d'Android 15 via les futures versions d'Expo (échéance Google : février 2027).
+  - **Compatibilité Grands Écrans & Pliables (Android 16)** : Réfléchir à l'adaptation de l'orientation ou au responsive sur tablettes/foldables si nécessaire.
 
 ---
 
