@@ -1,12 +1,15 @@
+import {
+  ensureNotificationPermission,
+  isNotificationCategoryEnabled,
+} from "@/src/features/notifications/utils/notification-preferences";
 import { formatMatchDuration } from "@/src/features/profile/utils/duration-formatter";
 import type { TrainingScheduleItem } from "@/src/features/training/components/training-schedule-sheet";
+import i18next from "@/src/lib/i18n/config";
 import {
   AndroidImportance,
   SchedulableTriggerInputTypes,
   cancelScheduledNotificationAsync,
   getAllScheduledNotificationsAsync,
-  getPermissionsAsync,
-  requestPermissionsAsync,
   scheduleNotificationAsync,
   setNotificationCategoryAsync,
   setNotificationChannelAsync,
@@ -24,7 +27,9 @@ const REMINDER_DELAY_MINUTES = 15;
 export const setupTrainingNotificationCategory = async () => {
   if (Platform.OS === "android") {
     await setNotificationChannelAsync(TRAINING_CHANNEL_ID, {
-      name: "Rappels d'entraînement",
+      name: i18next.t("notifications.messages.training.channelName", {
+        ns: "settings",
+      }),
       importance: AndroidImportance.DEFAULT,
     });
   }
@@ -32,23 +37,30 @@ export const setupTrainingNotificationCategory = async () => {
   await setNotificationCategoryAsync(TRAINING_CATEGORY_ID, [
     {
       identifier: TRAINING_ACTION_CONFIRM,
-      buttonTitle: "Oui ✓",
+      buttonTitle: i18next.t("notifications.messages.training.confirmAction", {
+        ns: "settings",
+      }),
       options: { opensAppToForeground: true },
     },
     {
       identifier: TRAINING_ACTION_DISMISS,
-      buttonTitle: "Non",
+      buttonTitle: i18next.t("notifications.messages.training.dismissAction", {
+        ns: "settings",
+      }),
       options: { opensAppToForeground: true },
     },
   ]);
 };
 
-const ensureNotificationPermission = async (): Promise<boolean> => {
-  const { status: existingStatus } = await getPermissionsAsync();
-  if (existingStatus === "granted") return true;
+export const cancelTrainingNotifications = async () => {
+  const existing = await getAllScheduledNotificationsAsync();
+  const trainingNotifs = existing.filter(
+    (n) => n.content.data?.type === TRAINING_NOTIFICATION_TYPE,
+  );
 
-  const { status } = await requestPermissionsAsync();
-  return status === "granted";
+  await Promise.all(
+    trainingNotifs.map((n) => cancelScheduledNotificationAsync(n.identifier)),
+  );
 };
 
 const computeReminderTrigger = (
@@ -81,14 +93,10 @@ export const syncTrainingNotifications = async (
   schedules: TrainingScheduleItem[],
 ) => {
   try {
-    const existing = await getAllScheduledNotificationsAsync();
-    const trainingNotifs = existing.filter(
-      (n) => n.content.data?.type === TRAINING_NOTIFICATION_TYPE,
-    );
+    await cancelTrainingNotifications();
 
-    await Promise.all(
-      trainingNotifs.map((n) => cancelScheduledNotificationAsync(n.identifier)),
-    );
+    const isEnabled = await isNotificationCategoryEnabled("training");
+    if (!isEnabled) return;
 
     const activeSchedules = schedules.filter((s) => s.isActive);
     if (activeSchedules.length === 0) return;
@@ -108,8 +116,13 @@ export const syncTrainingNotifications = async (
 
       await scheduleNotificationAsync({
         content: {
-          title: "Séance d'entraînement 🏓",
-          body: `Tu as eu ta séance aujourd'hui (${durationLabel}) ?`,
+          title: i18next.t("notifications.messages.training.title", {
+            ns: "settings",
+          }),
+          body: i18next.t("notifications.messages.training.body", {
+            ns: "settings",
+            duration: durationLabel,
+          }),
           categoryIdentifier: TRAINING_CATEGORY_ID,
           data: {
             type: TRAINING_NOTIFICATION_TYPE,

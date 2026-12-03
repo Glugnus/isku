@@ -1,4 +1,5 @@
 import ScreenLayout from "@/src/components/ui/screen-layout";
+import NotificationsSettingItem from "@/src/features/notifications/components/notifications-setting-item";
 import DeleteUserSettingItem from "@/src/features/settings/components/delete-user-setting-item";
 import LanguageSettingItem from "@/src/features/settings/components/language-setting-item";
 import SettingFooter from "@/src/features/settings/components/setting-footer";
@@ -13,6 +14,7 @@ export default function SettingsPage() {
     <ScreenLayout scrollable>
       <SettingSection title={t("sections.preference")}>
         <LanguageSettingItem />
+        <NotificationsSettingItem />
         <TrainingScheduleSettingItem />
       </SettingSection>
       <SettingSection title={t("sections.account")}>

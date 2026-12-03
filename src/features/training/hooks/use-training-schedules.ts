@@ -8,7 +8,7 @@ import type {
   DayOfWeek,
   TrainingScheduleItem,
 } from "@/src/features/training/components/training-schedule-sheet";
-import { syncTrainingNotifications } from "@/src/features/training/utils/training-notifications";
+import { syncTrainingNotifications } from "@/src/features/notifications/utils/training-notifications";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 

@@ -8,6 +8,10 @@ import {
   calculateMatchScore,
   getMatchWinner,
 } from "@/src/features/match/utils/score-calculator";
+import {
+  cancelMatchNotifications,
+  cancelShareMatchNotification,
+} from "@/src/features/notifications/utils/match-notifications";
 import { colors } from "@/src/lib/colors";
 import { router } from "expo-router";
 import { Play, Share2 } from "lucide-react-native";
@@ -41,6 +45,8 @@ export default function MatchListCard({
     try {
       setIsDeleting(true);
       await deleteMatch(match.id);
+      void cancelMatchNotifications(match.id);
+      void cancelShareMatchNotification(match.id);
       setShowModal(false);
       onDeleted();
     } catch (err) {

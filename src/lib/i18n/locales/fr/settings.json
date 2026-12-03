@@ -7,6 +7,73 @@
     "label": "Langue",
     "modalTitle": "Choisir la langue"
   },
+  "notifications": {
+    "label": "Notifications",
+    "summaryAll": "Activées",
+    "summaryNone": "Désactivées",
+    "summaryCount": "{{active}}/{{total}}",
+    "sheet": {
+      "title": "Notifications",
+      "subtitle": "Choisis les rappels que tu souhaites recevoir",
+      "categories": {
+        "training": {
+          "title": "Entraînements",
+          "description": "Rappel en fin de séance récurrente"
+        },
+        "matches": {
+          "title": "Matchs",
+          "description": "Veille, jour J, score non saisi et partage"
+        },
+        "gear": {
+          "title": "Matériel",
+          "description": "Alerte quand une plaque passe sous 20 %"
+        },
+        "inactivity": {
+          "title": "Rappels d'activité",
+          "description": "Relance douce après 10 jours d'absence"
+        }
+      }
+    },
+    "messages": {
+      "training": {
+        "channelName": "Rappels d'entraînement",
+        "title": "Séance d'entraînement 🏓",
+        "body": "Tu as eu ta séance aujourd'hui ({{duration}}) ?",
+        "confirmAction": "Oui ✓",
+        "dismissAction": "Non"
+      },
+      "matchEve": {
+        "title": "Veille de match 🏓",
+        "body": "Match demain contre {{opponent}}. Ta raquette est prête ?",
+        "bodyGeneric": "Match demain. Ta raquette est prête ?"
+      },
+      "matchDay": {
+        "title": "Jour de match 💪",
+        "body": "Ton match contre {{opponent}} commence dans 1h ! Pense au tracker.",
+        "bodyGeneric": "Ton match commence dans 1h ! Pense au tracker."
+      },
+      "matchFollowup": {
+        "title": "Score non enregistré 🏓",
+        "body": "Alors, ce match contre {{opponent}} ? Saisis ton résultat en 10s !",
+        "bodyGeneric": "Alors, ce match ? Saisis ton résultat en 10s !"
+      },
+      "matchShare": {
+        "title": "Partage ton match 🔥",
+        "body": "Génère la story de ton match contre {{opponent}} pour la partager !",
+        "bodyGeneric": "Génère la story de ton match pour la partager !"
+      },
+      "inactivity": {
+        "title": "Ça fait un moment ! 🏓",
+        "body": "Un match ou un entraînement à noter dans Isku ?"
+      },
+      "gearWear": {
+        "title": "Usure revêtement ⚠️",
+        "body": "Ton {{rubber}} ({{side}}) passe sous 20 % de santé. Pense à vérifier son adhérence !",
+        "forehand": "CD",
+        "backhand": "RV"
+      }
+    }
+  },
   "training": {
     "label": "Mes entraînements",
     "slotsCount_one": "{{count}} créneau",

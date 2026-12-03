@@ -7,6 +7,73 @@
     "label": "Language",
     "modalTitle": "Select language"
   },
+  "notifications": {
+    "label": "Notifications",
+    "summaryAll": "Enabled",
+    "summaryNone": "Disabled",
+    "summaryCount": "{{active}}/{{total}}",
+    "sheet": {
+      "title": "Notifications",
+      "subtitle": "Choose which reminders you want to receive",
+      "categories": {
+        "training": {
+          "title": "Training",
+          "description": "Reminder at the end of recurring sessions"
+        },
+        "matches": {
+          "title": "Matches",
+          "description": "Eve, match day, unlogged score and sharing"
+        },
+        "gear": {
+          "title": "Gear",
+          "description": "Alert when a rubber drops below 20% health"
+        },
+        "inactivity": {
+          "title": "Activity reminders",
+          "description": "Gentle nudge after 10 days away"
+        }
+      }
+    },
+    "messages": {
+      "training": {
+        "channelName": "Training reminders",
+        "title": "Training session 🏓",
+        "body": "Did you have your training session today ({{duration}})?",
+        "confirmAction": "Yes ✓",
+        "dismissAction": "No"
+      },
+      "matchEve": {
+        "title": "Match eve 🏓",
+        "body": "Match tomorrow against {{opponent}}. Ready to play?",
+        "bodyGeneric": "Match tomorrow. Ready to play?"
+      },
+      "matchDay": {
+        "title": "Match day 💪",
+        "body": "Your match against {{opponent}} starts in 1h! Don't forget the tracker.",
+        "bodyGeneric": "Your match starts in 1h! Don't forget the tracker."
+      },
+      "matchFollowup": {
+        "title": "Unlogged score 🏓",
+        "body": "How did your match against {{opponent}} go? Log the score in 10s!",
+        "bodyGeneric": "How did your match go? Log the score in 10s!"
+      },
+      "matchShare": {
+        "title": "Share your match 🔥",
+        "body": "Generate your match story against {{opponent}} and share it!",
+        "bodyGeneric": "Generate your match story and share it!"
+      },
+      "inactivity": {
+        "title": "It's been a while! 🏓",
+        "body": "Any match or training session to log in Isku?"
+      },
+      "gearWear": {
+        "title": "Rubber wear alert ⚠️",
+        "body": "Your {{rubber}} ({{side}}) dropped below 20% health. Time to check its grip!",
+        "forehand": "FH",
+        "backhand": "BH"
+      }
+    }
+  },
   "training": {
     "label": "My training schedule",
     "slotsCount_one": "{{count}} slot",

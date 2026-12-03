@@ -16,6 +16,7 @@ import {
   mapSetupMatchInfo,
   mapUpdateMatchParticipants,
 } from "@/src/features/match/utils/setup-form-mappers";
+import { scheduleMatchNotifications } from "@/src/features/notifications/utils/match-notifications";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
@@ -95,7 +96,7 @@ export const useSetupForm = () => {
   const handleCreateMatch = async (data: SetupMatchFormData) => {
     const matchInfo = mapSetupMatchInfo(data);
 
-    const matchId = await createMatch({
+    const newMatchId = await createMatch({
       ...matchInfo,
       created_by: profile?.id,
       sport: "table_tennis",
@@ -104,9 +105,17 @@ export const useSetupForm = () => {
     const participantsInfo = mapCreateMatchParticipants(
       data,
       profile?.id,
-      matchId,
+      newMatchId,
     );
     await createParticipantsMatch(participantsInfo);
+
+    const opponentName =
+      data.currentProfilePosition === "p1" ? data.p2Name : data.p1Name;
+    void scheduleMatchNotifications({
+      matchId: newMatchId,
+      opponentName,
+      scheduledAt: matchInfo.scheduled_at,
+    });
   };
 
   const handleUpdateMatch = async (data: SetupMatchFormData) => {
@@ -121,6 +130,14 @@ export const useSetupForm = () => {
       participantIds,
     );
     await updateParticipantsMatch(matchId, participantsInfo);
+
+    const opponentName =
+      data.currentProfilePosition === "p1" ? data.p2Name : data.p1Name;
+    void scheduleMatchNotifications({
+      matchId,
+      opponentName,
+      scheduledAt: matchInfo.scheduled_at,
+    });
   };
 
   const onSubmit = async (data: SetupMatchFormData) => {

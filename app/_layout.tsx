@@ -4,7 +4,7 @@ import { SplashScreenController } from "@/src/components/utils/splash-screen-con
 import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
 import AuthProvider from "@/src/features/auth/providers/auth-provider";
 import { useMatchStore } from "@/src/features/match/store/use-match-store";
-import { useTrainingNotificationListener } from "@/src/features/training/hooks/use-training-notification-listener";
+import { useNotificationListener } from "@/src/features/notifications/hooks/use-notification-listener";
 import { colors } from "@/src/lib/colors";
 import "@/src/lib/i18n/config";
 import {
@@ -22,7 +22,7 @@ const headerTitle = () => <TextLogo width={200} height={38} />;
 // Separate RootNavigator so we can access the AuthContext
 function RootNavigator() {
   const { isLoading, isLoggedIn, profile } = useAuthContext();
-  useTrainingNotificationListener(profile?.id);
+  useNotificationListener(profile?.id);
   const router = useRouter();
   const segments = useSegments();
   const navigationState = useRootNavigationState();
