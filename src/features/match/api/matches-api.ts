@@ -139,6 +139,14 @@ export const getMatchDetails = async (matchId: string) => {
         *,
         profiles(
           username
+        ),
+        gear_setups(
+          name,
+          gear_components(
+            slot,
+            name,
+            unmounted_at
+          )
         )
       ),
       match_sets(
