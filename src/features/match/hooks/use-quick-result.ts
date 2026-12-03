@@ -4,6 +4,10 @@ import {
   incrementGearPlayTime,
 } from "@/src/features/gear/api/gear-api";
 import {
+  cancelMatchNotifications,
+  scheduleShareMatchNotification,
+} from "@/src/features/notifications/utils/match-notifications";
+import {
   createSetsMatch,
   updateMatch,
   updateParticipantGear,
@@ -117,6 +121,11 @@ export const useQuickResult = (matchId: string) => {
         await updateMatch(matchId.toString(), {
           status: "completed",
           duration_seconds: durationSeconds > 0 ? durationSeconds : null,
+        });
+        void cancelMatchNotifications(matchId.toString());
+        void scheduleShareMatchNotification({
+          matchId: matchId.toString(),
+          opponentName: players.find((p) => p.id === "p2")?.name,
         });
         router.back();
       } catch (err) {

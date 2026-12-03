@@ -2,6 +2,7 @@ import type {
   GearSetupWithComponents,
   SetupStatus,
 } from "@/src/features/gear/types/gear.types";
+import { checkAndNotifyRubberWear } from "@/src/features/notifications/utils/gear-notifications";
 import { supabase } from "@/src/lib/supabase";
 import type { TablesInsert, TablesUpdate } from "@/src/types/database.types";
 
@@ -150,7 +151,7 @@ export const incrementGearPlayTime = async (
 
   const { data: mountedComponents, error: fetchError } = await supabase
     .from("gear_components")
-    .select("id, play_time_seconds")
+    .select("id, name, slot, installed_at, play_time_seconds, rubber_type")
     .eq("setup_id", setupId)
     .is("unmounted_at", null);
 
@@ -168,5 +169,12 @@ export const incrementGearPlayTime = async (
 
       if (error) throw new Error(error.message);
     }),
+  );
+
+  void checkAndNotifyRubberWear(
+    mountedComponents.map((component) => ({
+      ...component,
+      play_time_seconds: component.play_time_seconds + addedSeconds,
+    })),
   );
 };

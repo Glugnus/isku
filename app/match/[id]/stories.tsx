@@ -1,6 +1,7 @@
 import ScreenLayout from "@/src/components/ui/screen-layout";
 import ScreenLoader from "@/src/components/ui/screen-loader";
 import { useFetchMatchDetails } from "@/src/features/match/hooks/use-fetch-match-details";
+import { cancelShareMatchNotification } from "@/src/features/notifications/utils/match-notifications";
 import StoriesHeader from "@/src/features/stories/components/stories-header";
 import StoryCanvas from "@/src/features/stories/components/story-canvas";
 import StoryTemplateSelector from "@/src/features/stories/components/story-template-selector";
@@ -23,6 +24,13 @@ export default function StoriesScreen() {
   const viewShotRef = useRef<ViewShotRef>(null);
   const { shareStory } = useShareStory(viewShotRef);
 
+  const handleShareStory = async () => {
+    if (matchId) {
+      void cancelShareMatchNotification(matchId);
+    }
+    await shareStory();
+  };
+
   if (isFetching)
     return (
       <ScreenLayout>
@@ -38,7 +46,7 @@ export default function StoriesScreen() {
 
   return (
     <ScreenLayout>
-      <StoriesHeader shareStory={shareStory} />
+      <StoriesHeader shareStory={handleShareStory} />
       {match.status !== "planned" && (
         <StoryTemplateSelector
           selectedTemplate={selectedTemplate}

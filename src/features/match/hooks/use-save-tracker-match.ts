@@ -4,6 +4,10 @@ import {
   incrementGearPlayTime,
 } from "@/src/features/gear/api/gear-api";
 import {
+  cancelMatchNotifications,
+  scheduleShareMatchNotification,
+} from "@/src/features/notifications/utils/match-notifications";
+import {
   createPointsMatch,
   createSetsMatch,
   updateMatch,
@@ -60,6 +64,10 @@ export const useSaveTrackerMatch = () => {
         await updateMatch(match.id.toString(), {
           status: "completed",
           duration_seconds: durationSeconds > 0 ? durationSeconds : null,
+        });
+        void cancelMatchNotifications(match.id.toString());
+        void scheduleShareMatchNotification({
+          matchId: match.id.toString(),
         });
         updateMatchStatus("completed");
         router.replace({
