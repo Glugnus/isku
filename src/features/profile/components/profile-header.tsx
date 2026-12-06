@@ -1,8 +1,8 @@
+import Avatar from "@/src/components/ui/avatar";
 import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
 import EditUsernameModal from "@/src/features/profile/components/edit-username-modal";
 import { useUploadAvatar } from "@/src/features/profile/hooks/use-upload-avatar";
 import { colors } from "@/src/lib/colors";
-import { Image } from "expo-image";
 import { Camera, Pencil } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,24 +21,17 @@ export default function ProfileHeader() {
         onPress={pickImage}
         disabled={uploading}
       >
-        <View className="size-24 rounded-full bg-primary/20 border-2 border-primary items-center justify-center overflow-hidden">
-          {uploading ? (
+        {uploading ? (
+          <View className="size-24 rounded-full bg-primary/20 border-2 border-primary items-center justify-center">
             <ActivityIndicator color={colors.primary} />
-          ) : image || profile?.avatar_url ? (
-            <Image
-              source={{ uri: image ?? profile.avatar_url }}
-              style={{ width: "100%", height: "100%" }}
-              contentFit="cover"
-              transition={200}
-            />
-          ) : (
-            <Text className="text-4xl font-oswald text-primary">
-              {profile?.username
-                ? profile.username.slice(0, 2).toUpperCase()
-                : ""}
-            </Text>
-          )}
-        </View>
+          </View>
+        ) : (
+          <Avatar
+            size="lg"
+            uri={image ?? profile?.avatar_url}
+            username={profile?.username ?? ""}
+          />
+        )}
         <View className="absolute bottom-0 right-0 bg-primary p-2 rounded-full border-2 border-background">
           <Camera color={colors.white} size={14} />
         </View>

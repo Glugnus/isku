@@ -85,6 +85,22 @@ export const deleteMatch = async (matchId: string) => {
 };
 
 export const getAllMatches = async (profileId: string) => {
+  const { data: participations, error: partError } = await supabase
+    .from("match_participants")
+    .select("match_id")
+    .eq("profile_id", profileId);
+
+  if (partError) throw new Error(partError.message);
+
+  const matchIds = Array.from(
+    new Set((participations ?? []).map((p) => p.match_id))
+  );
+
+  const filter =
+    matchIds.length > 0
+      ? `created_by.eq.${profileId},id.in.(${matchIds.join(",")})`
+      : `created_by.eq.${profileId}`;
+
   const { data, error } = await supabase
     .from("matches")
     .select(
@@ -104,7 +120,7 @@ export const getAllMatches = async (profileId: string) => {
         )
       )`,
     )
-    .eq("created_by", profileId)
+    .or(filter)
     .order("scheduled_at", { ascending: true });
   if (error) throw new Error(error.message);
   return data;

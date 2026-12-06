@@ -43,6 +43,10 @@ Ce document retrace la vision produit, les jalons de développement et les persp
   - **Écran "Mon Sac" & Signature Visuelle Isku** : Vue éclatée (exploded view) façon blueprint technique SVG, carrousel de navigation et diagnostic rapide (poids, âge, heures, usure déclarative).
   - **Association automatique aux matchs** : Sélection du setup lors de la préparation de match et historique immuable.
   - **Compteur automatique d'heures de jeu** : Cumul automatique alimenté par le chronomètre live (Mode Arbitre) ou la durée saisie (Mode Rapide).
+- [x] **Statistiques & Historique Matériel (V1.2)** :
+  - Métriques par setup : taux de victoire, sets gagnés, heures de jeu accumulées.
+  - Timeline du matériel (journal de bord chronologique des changements de revêtements/bois).
+  - Comparateur de setups (#01 vs #02).
 - [x] **Chronométrage & Précision du Temps de Jeu (Modes Arbitre & Rapide)** :
   - **Chronomètre en direct (Mode Arbitre)** : Affichage et suivi du temps de match effectif en direct pendant l'arbitrage (avec gestion des pauses / temps morts et reprise).
   - **Saisie de la durée (Mode Rapide)** : Ajout d'un champ de saisie (input) du temps de jeu lors de l'enregistrement rapide d'un match (essentiel pour fiabiliser le cumul d'heures et le calcul d'usure du matériel).
@@ -59,20 +63,16 @@ Ce document retrace la vision produit, les jalons de développement et les persp
 
 > **Objectif** : Activer l'effet de réseau en club, lier les joueurs entre eux et fluidifier la configuration des matchs grâce aux profils réels.
 
-- [ ] **Gestion des Profils & Système d'Amis** :
-  - Recherche d'utilisateurs (par identifiant unique / pseudo ou partage de QR code).
-  - Gestion des demandes d'amis (envoi, acceptation, liste d'amis).
-  - Consultation des profils amis : statistiques globales, matériel utilisé ("Mon Sac") et historique des matchs.
-- [ ] **Statistiques & Historique Matériel (V1.2)** :
-  - Métriques par setup : taux de victoire, sets gagnés, heures de jeu accumulées.
-  - Timeline du matériel (journal de bord chronologique des changements de revêtements/bois).
-  - Comparateur de setups (#01 vs #02).
-- [ ] **Sélection d'Amis dans la Préparation de Match** :
-  - Sélecteur d'adversaire hybride (saisie libre pour joueur occasionnel OU sélection rapide parmi la liste d'amis).
-  - Association du compte adverse à la rencontre pour alimenter les historiques respectifs.
-- [ ] **Synchronisation & Partage de Résultats** :
+- [x] **Gestion des Profils & Système d'Amis** :
+  - Recherche d'utilisateurs par pseudo.
+  - Gestion des demandes d'amis (envoi, acceptation, annulation, refus, liste d'amis, pastille compteur in-app).
+  - Consultation des profils amis : KPIs, face-à-face (H2H), setup actif ("Mon Sac") et bilan global.
+- [x] **Sélection d'Amis dans la Préparation de Match** :
+  - Sélecteur d'adversaire hybride (saisie libre pour joueur occasionnel OU sélection rapide parmi la liste d'amis / joueurs Isku).
+  - Association du compte adverse à la rencontre (`match_participants.profile_id`) + raccourci « Lancer un match » depuis la fiche ami.
+- [x] **Synchronisation & Partage de Résultats** :
   - Répercussion de la rencontre dans l'historique et les statistiques des deux joueurs.
-  - Notifications in-app de fin de match / résumé de confrontation.
+  - Pastille compteur in-app pour les demandes d'amis en attente.
   - Mise à niveau des règles de sécurité des données (**Row Level Security - RLS** sur Supabase).
 
 ---

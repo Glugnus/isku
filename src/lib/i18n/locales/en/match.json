@@ -47,7 +47,19 @@
     "players": {
       "label": "Player {{number}}",
       "placeholder": "P{{number}} NAME",
-      "swapPosition": "Switch my position (I'm Player {{number}})"
+      "swapPosition": "Switch my position (I'm Player {{number}})",
+      "linkedAccount": "Linked account: @{{username}}",
+      "chooseOpponent": "Choose a friend or Isku player"
+    },
+    "opponentPicker": {
+      "title": "Choose an Isku opponent",
+      "subtitle": "The match will automatically be saved on both accounts",
+      "searchPlaceholder": "Search a username...",
+      "myFriends": "My friends ({{count}})",
+      "otherPlayers": "Other Isku players",
+      "noMatchingFriend": "No friend matches \"{{query}}\"",
+      "noFriendsYet": "You don't have any friends yet. Search any player by username above.",
+      "noOtherPlayers": "No other player found for \"{{query}}\""
     },
     "setsToWin": "Sets to win",
     "header": {

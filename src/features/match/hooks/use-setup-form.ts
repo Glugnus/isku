@@ -25,7 +25,15 @@ import { useTranslation } from "react-i18next";
 
 export const useSetupForm = () => {
   const { t } = useTranslation("match");
-  const { id: matchId } = useLocalSearchParams<{ id?: string }>();
+  const {
+    id: matchId,
+    opponentId,
+    opponentUsername,
+  } = useLocalSearchParams<{
+    id?: string;
+    opponentId?: string;
+    opponentUsername?: string;
+  }>();
   const { profile } = useAuthContext();
   const [isLoading, setIsLoading] = useState(false);
   const [participantIds, setParticipantIds] = useState<{
@@ -39,6 +47,8 @@ export const useSetupForm = () => {
       p1Name: profile?.username,
       p2Name: "",
       currentProfilePosition: "p1",
+      opponentProfileId: null,
+      opponentUsername: null,
       location: "",
       scheduledAt: undefined,
       setsToWin: 3,
@@ -56,10 +66,14 @@ export const useSetupForm = () => {
             match.match_participants,
             profile?.id,
           );
+          const opponentTeam =
+            teams.currentProfilePosition === "p1" ? teams.team2 : teams.team1;
           form.reset({
             p1Name: teams.team1Name ?? "",
             p2Name: teams.team2Name ?? "",
             currentProfilePosition: teams.currentProfilePosition,
+            opponentProfileId: opponentTeam?.profile_id ?? null,
+            opponentUsername: opponentTeam?.profiles?.username ?? null,
             location: match.location ?? "",
             scheduledAt: match.scheduled_at
               ? new Date(match.scheduled_at)
@@ -92,6 +106,16 @@ export const useSetupForm = () => {
       form.setValue("p1Name", profile.username);
     }
   }, [profile?.username, form, matchId]);
+
+  useEffect(() => {
+    if (!matchId && opponentId && opponentUsername) {
+      const opponentField =
+        form.getValues("currentProfilePosition") === "p1" ? "p2Name" : "p1Name";
+      form.setValue(opponentField, opponentUsername);
+      form.setValue("opponentProfileId", opponentId);
+      form.setValue("opponentUsername", opponentUsername);
+    }
+  }, [matchId, opponentId, opponentUsername, form]);
 
   const handleCreateMatch = async (data: SetupMatchFormData) => {
     const matchInfo = mapSetupMatchInfo(data);
