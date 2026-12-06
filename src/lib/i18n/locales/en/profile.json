@@ -1,7 +1,8 @@
 {
   "tabs": {
     "overview": "Overview",
-    "statistics": "Stats"
+    "statistics": "Stats",
+    "friends": "Friends"
   },
   "header": {
     "usernameFallback": "My profile"
@@ -76,5 +77,54 @@
     "fetchMatchData": "Error while retrieving match data",
     "updateUsername": "Error while updating username",
     "uploadAvatar": "Error while uploading avatar"
+  },
+  "friends": {
+    "searchPlaceholder": "Search a username...",
+    "sections": {
+      "foundPlayers": "Players found",
+      "incomingRequests": "Incoming requests ({{count}})",
+      "outgoingRequests": "Sent requests ({{count}})",
+      "myFriends": "My friends ({{count}})"
+    },
+    "actions": {
+      "add": "Add",
+      "sent": "Sent",
+      "accept": "Accept",
+      "cancel": "Cancel",
+      "startMatch": "Start a match",
+      "remove": "Remove"
+    },
+    "status": {
+      "wantsToAdd": "Wants to add you",
+      "pending": "Pending"
+    },
+    "empty": {
+      "noNewPlayers": "No new player found for \"{{query}}\"",
+      "noFriendsTitle": "No friends yet",
+      "noFriendsDescription": "Search a partner by username to follow their stats and link your matches."
+    },
+    "detail": {
+      "loadError": "Unable to load this profile.",
+      "headToHead": {
+        "title": "Head-to-head",
+        "you": "You",
+        "matchesCount_one": "{{count}} match",
+        "matchesCount_other": "{{count}} matches",
+        "empty": "No matches played together yet."
+      },
+      "activeSetup": {
+        "title": "Active setup",
+        "racket": "Racket",
+        "blade": "Blade",
+        "forehand": "Forehand",
+        "backhand": "Backhand",
+        "empty": "No active setup configured."
+      },
+      "removeModal": {
+        "title": "Remove this friend?",
+        "message": "@{{username}} will be removed from your friends list.",
+        "confirm": "Remove"
+      }
+    }
   }
 }

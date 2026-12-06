@@ -416,6 +416,48 @@ export type Database = {
           },
         ];
       };
+      friendships: {
+        Row: {
+          id: string;
+          created_at: string;
+          updated_at: string;
+          requester_id: string;
+          addressee_id: string;
+          status: "pending" | "accepted";
+        };
+        Insert: {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+          requester_id: string;
+          addressee_id: string;
+          status?: "pending" | "accepted";
+        };
+        Update: {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+          requester_id?: string;
+          addressee_id?: string;
+          status?: "pending" | "accepted";
+        };
+        Relationships: [
+          {
+            foreignKeyName: "friendships_requester_id_fkey";
+            columns: ["requester_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "friendships_addressee_id_fkey";
+            columns: ["addressee_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

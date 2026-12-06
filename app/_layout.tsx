@@ -64,6 +64,18 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="match" />
         <Stack.Screen
+          name="friends/[id]"
+          options={{
+            headerShown: true,
+            headerTitle,
+            headerTitleAlign: "center",
+            headerStyle: {
+              backgroundColor: colors.background,
+            },
+            headerTintColor: colors.white,
+          }}
+        />
+        <Stack.Screen
           name="settings"
           options={{
             headerShown: true,
