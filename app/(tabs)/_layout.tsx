@@ -1,9 +1,11 @@
+import Badge from "@/src/components/ui/badge";
 import { TextLogo } from "@/src/components/ui/text-logo";
+import { usePendingFriendRequestsCount } from "@/src/features/friends/hooks/use-pending-friend-requests-count";
 import { colors } from "@/src/lib/colors";
 import { router, Tabs } from "expo-router";
 import { Backpack, Menu, Trophy, User, Zap } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Pressable } from "react-native";
+import { Pressable, View } from "react-native";
 
 const APP_TABS = [
   { name: "index", labelKey: "navigation.new", Icon: Zap },
@@ -35,6 +37,7 @@ const settingsIcon = () => (
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const pendingFriendsCount = usePendingFriendRequestsCount();
 
   return (
     <Tabs
@@ -62,7 +65,17 @@ export default function TabsLayout() {
           name={name}
           options={{
             tabBarLabel: t(labelKey),
-            tabBarIcon: ({ color, size }) => <Icon color={color} size={size} />,
+            tabBarIcon: ({ color, size }) => (
+              <View className="relative">
+                <Icon color={color} size={size} />
+                {name === "profile" && (
+                  <Badge
+                    count={pendingFriendsCount}
+                    className="absolute -top-1.5 -right-2.5"
+                  />
+                )}
+              </View>
+            ),
             headerRight: settingsIcon,
           }}
         />

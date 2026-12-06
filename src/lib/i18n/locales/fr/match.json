@@ -47,7 +47,19 @@
     "players": {
       "label": "Joueur {{number}}",
       "placeholder": "NOM J{{number}}",
-      "swapPosition": "Changer ma position (Je suis Joueur {{number}})"
+      "swapPosition": "Changer ma position (Je suis Joueur {{number}})",
+      "linkedAccount": "Compte lié : @{{username}}",
+      "chooseOpponent": "Choisir un ami ou un joueur Isku"
+    },
+    "opponentPicker": {
+      "title": "Choisir un adversaire Isku",
+      "subtitle": "Le match sera automatiquement enregistré sur les deux comptes",
+      "searchPlaceholder": "Rechercher un pseudo...",
+      "myFriends": "Mes amis ({{count}})",
+      "otherPlayers": "Autres joueurs Isku",
+      "noMatchingFriend": "Aucun ami ne correspond à « {{query}} »",
+      "noFriendsYet": "Tu n'as pas encore d'amis. Recherche n'importe quel joueur par son pseudo ci-dessus.",
+      "noOtherPlayers": "Aucun autre joueur trouvé pour « {{query}} »"
     },
     "setsToWin": "Sets gagnants",
     "header": {

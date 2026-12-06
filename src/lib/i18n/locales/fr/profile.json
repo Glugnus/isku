@@ -1,7 +1,8 @@
 {
   "tabs": {
     "overview": "Aperçu",
-    "statistics": "Stats"
+    "statistics": "Stats",
+    "friends": "Amis"
   },
   "header": {
     "usernameFallback": "Mon profil"
@@ -76,5 +77,54 @@
     "fetchMatchData": "Erreur lors de la récupération des données des matchs",
     "updateUsername": "Erreur lors de la mise à jour du pseudo",
     "uploadAvatar": "Erreur lors de l'upload de l'avatar"
+  },
+  "friends": {
+    "searchPlaceholder": "Rechercher un pseudo...",
+    "sections": {
+      "foundPlayers": "Joueurs trouvés",
+      "incomingRequests": "Demandes reçues ({{count}})",
+      "outgoingRequests": "Demandes envoyées ({{count}})",
+      "myFriends": "Mes amis ({{count}})"
+    },
+    "actions": {
+      "add": "Ajouter",
+      "sent": "Envoyée",
+      "accept": "Accepter",
+      "cancel": "Annuler",
+      "startMatch": "Lancer un match",
+      "remove": "Retirer"
+    },
+    "status": {
+      "wantsToAdd": "Souhaite vous ajouter",
+      "pending": "En attente"
+    },
+    "empty": {
+      "noNewPlayers": "Aucun nouveau joueur trouvé pour « {{query}} »",
+      "noFriendsTitle": "Aucun ami pour le moment",
+      "noFriendsDescription": "Recherche un partenaire par son pseudo pour suivre ses stats et lier vos matchs."
+    },
+    "detail": {
+      "loadError": "Impossible de charger ce profil.",
+      "headToHead": {
+        "title": "Face-à-face",
+        "you": "Toi",
+        "matchesCount_one": "{{count}} match",
+        "matchesCount_other": "{{count}} matchs",
+        "empty": "Aucun match joué ensemble pour le moment."
+      },
+      "activeSetup": {
+        "title": "Setup actif",
+        "racket": "Raquette",
+        "blade": "Bois",
+        "forehand": "Coup droit",
+        "backhand": "Revers",
+        "empty": "Aucun setup actif renseigné."
+      },
+      "removeModal": {
+        "title": "Retirer cet ami ?",
+        "message": "@{{username}} ne figurera plus dans ta liste d'amis.",
+        "confirm": "Retirer"
+      }
+    }
   }
 }

@@ -1,5 +1,7 @@
 import ScreenLoader from "@/src/components/ui/screen-loader";
 import { useAuthContext } from "@/src/features/auth/hooks/use-auth-context";
+import ProfileGlobalStatsCard from "@/src/features/profile/components/profile-global-stats-card";
+import ProfileKpiCards from "@/src/features/profile/components/profile-kpi-cards";
 import ProfileStatCard from "@/src/features/profile/components/profile-stat-card";
 import ProfileStatRow from "@/src/features/profile/components/profile-stat-row";
 import { useProfileStatsContext } from "@/src/features/profile/hooks/use-profile-stats-context";
@@ -8,16 +10,10 @@ import AddTrainingSessionSheet from "@/src/features/training/components/add-trai
 import PendingTrainingBanner from "@/src/features/training/components/pending-training-banner";
 import { useTrainingSessions } from "@/src/features/training/hooks/use-training-sessions";
 import { colors } from "@/src/lib/colors";
-import {
-  Activity,
-  Dumbbell,
-  Share2,
-  Target,
-  Trophy,
-} from "lucide-react-native";
+import { Dumbbell } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text } from "react-native";
 
 export default function ProfileQuickStats() {
   const { t } = useTranslation("profile");
@@ -35,54 +31,6 @@ export default function ProfileQuickStats() {
     dismissPendingOccurrence,
   } = useTrainingSessions(profile?.id);
   const [isTrainingSheetOpen, setIsTrainingSheetOpen] = useState(false);
-  const QUICK_STATS = [
-    {
-      id: "wins",
-      Icon: Trophy,
-      value: quickStats?.wins.toString(),
-      label: t("quickStats.cards.wins"),
-    },
-    {
-      id: "winRate",
-      Icon: Activity,
-      value: `${quickStats?.winRate}%`,
-      label: t("quickStats.cards.winRate"),
-    },
-    {
-      id: "sharedStories",
-      Icon: Share2,
-      value: (profile?.stories_shared ?? 0).toString(),
-      label: t("quickStats.cards.stories"),
-    },
-  ];
-
-  const GLOBAL_STATS = [
-    {
-      id: "total",
-      label: t("quickStats.global.completedMatches"),
-      value: quickStats?.matchesPlayed.toString(),
-    },
-    {
-      id: "losses",
-      label: t("quickStats.global.lostMatches"),
-      value: quickStats?.losses.toString(),
-    },
-    {
-      id: "sets",
-      label: t("quickStats.global.setsPlayed"),
-      value: quickStats?.setsPlayed.toString(),
-    },
-    {
-      id: "setsWon",
-      label: t("quickStats.global.setsWon"),
-      value: quickStats?.setsWon.toString(),
-    },
-    {
-      id: "totalMatchTime",
-      label: t("quickStats.global.totalMatchTime"),
-      value: formatMatchDuration(quickStats?.totalMatchDurationSeconds),
-    },
-  ];
 
   return (
     <>
@@ -90,24 +38,11 @@ export default function ProfileQuickStats() {
         <ScreenLoader />
       ) : (
         <>
-          <View className="flex-row w-full justify-between mb-4 gap-4">
-            {QUICK_STATS.map(({ id, Icon, value, label }) => (
-              <View
-                key={id}
-                className="flex-1 bg-surface p-3 rounded-2xl border border-muted/20 items-center justify-center"
-              >
-                <Icon color={colors.primary} size={24} />
-                <Text className="text-2xl font-oswald text-white">{value}</Text>
-                <Text
-                  className="text-muted text-xs uppercase mt-1 text-center"
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                >
-                  {label}
-                </Text>
-              </View>
-            ))}
-          </View>
+          <ProfileKpiCards
+            wins={quickStats?.wins ?? 0}
+            winRate={quickStats?.winRate ?? 0}
+            storiesShared={profile?.stories_shared ?? 0}
+          />
           <ProfileStatCard
             title={t("quickStats.training.title")}
             icon={<Dumbbell size={24} color={colors.primary} />}
@@ -134,19 +69,13 @@ export default function ProfileQuickStats() {
               onDismiss={dismissPendingOccurrence}
             />
           </ProfileStatCard>
-          <ProfileStatCard
-            title={t("quickStats.global.title")}
-            icon={<Target size={24} color={colors.primary} />}
-          >
-            {GLOBAL_STATS.map(({ id, label, value }, index) => (
-              <ProfileStatRow
-                key={id}
-                label={label}
-                value={value}
-                isLast={index === GLOBAL_STATS.length - 1}
-              />
-            ))}
-          </ProfileStatCard>
+          <ProfileGlobalStatsCard
+            matchesPlayed={quickStats?.matchesPlayed ?? 0}
+            losses={quickStats?.losses ?? 0}
+            setsPlayed={quickStats?.setsPlayed ?? 0}
+            setsWon={quickStats?.setsWon ?? 0}
+            totalMatchDurationSeconds={quickStats?.totalMatchDurationSeconds}
+          />
           <AddTrainingSessionSheet
             visible={isTrainingSheetOpen}
             onClose={() => setIsTrainingSheetOpen(false)}
