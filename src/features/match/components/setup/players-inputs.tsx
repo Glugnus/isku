@@ -6,20 +6,33 @@ import { SetupMatchFormData } from "@/src/features/match/schema/setup-match-sche
 import { colors } from "@/src/lib/colors";
 import { ChevronRight, UserCheck, Users, X } from "lucide-react-native";
 import { useState } from "react";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
 export default function PlayersInputs() {
   const { t } = useTranslation("match");
-  const { control, watch, setValue } = useFormContext<SetupMatchFormData>();
+  const { control, setValue } = useFormContext<SetupMatchFormData>();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
 
-  const currentPosition = watch("currentProfilePosition");
-  const opponentProfileId = watch("opponentProfileId") ?? null;
-  const opponentUsername = watch("opponentUsername") ?? null;
+  const [
+    currentPosition,
+    opponentProfileId = null,
+    opponentUsername = null,
+    p1Name = "",
+    p2Name = "",
+  ] = useWatch({
+    control,
+    name: [
+      "currentProfilePosition",
+      "opponentProfileId",
+      "opponentUsername",
+      "p1Name",
+      "p2Name",
+    ],
+  });
   const opponentField = currentPosition === "p1" ? "p2Name" : "p1Name";
-  const opponentValue = watch(opponentField) ?? "";
+  const opponentValue = currentPosition === "p1" ? p2Name : p1Name;
 
   const isLinked = Boolean(
     opponentProfileId &&
