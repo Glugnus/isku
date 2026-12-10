@@ -15,6 +15,7 @@
     "deleteModal": {
       "title": "Supprimer la rencontre ?",
       "message": "Êtes-vous sûr de vouloir supprimer ce match ?",
+      "sharedMessage": "Ce match sera retiré uniquement de votre historique et de vos statistiques. L'historique de votre adversaire ne sera pas modifié.",
       "error": "Une erreur est survenue pendant la suppression du match"
     },
     "emptyState": {
@@ -171,6 +172,7 @@
     "fetchMatch": "Erreur lors de la récupération du match",
     "saveSets": "Erreur lors de l'enregistrement des sets",
     "createMatch": "Erreur lors de la création du match",
+    "duplicatePlannedMatch": "Un match préparé existe déjà avec cet adversaire. Terminez-le ou supprimez-le avant d'en créer un nouveau.",
     "updateMatch": "Erreur lors de la mise à jour du match"
   },
   "validation": {
