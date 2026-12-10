@@ -68,7 +68,8 @@ export const getProfileMatchData = async (profileId: string) => {
       )
       `,
     )
-    .eq("profile_id", profileId);
+    .eq("profile_id", profileId)
+    .is("hidden_at", null);
   if (error) throw new Error(error.message);
   return data;
 };

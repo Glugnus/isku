@@ -96,6 +96,7 @@ export type Database = {
           guest_name: string | null;
           team: number;
           gear_setup_id: string | null;
+          hidden_at: string | null;
         };
         Insert: {
           id?: never;
@@ -106,6 +107,7 @@ export type Database = {
           guest_name?: string | null;
           team?: number;
           gear_setup_id?: string | null;
+          hidden_at?: string | null;
         };
         Update: {
           id?: never;
@@ -116,6 +118,7 @@ export type Database = {
           guest_name?: string | null;
           team?: number;
           gear_setup_id?: string | null;
+          hidden_at?: string | null;
         };
         Relationships: [
           {
@@ -472,6 +475,18 @@ export type Database = {
       delete_user: {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
+      };
+      delete_or_hide_match: {
+        Args: {
+          p_match_id: string;
+        };
+        Returns: undefined;
+      };
+      has_planned_match_with_opponent: {
+        Args: {
+          p_opponent_id: string;
+        };
+        Returns: boolean;
       };
     };
     Enums: {

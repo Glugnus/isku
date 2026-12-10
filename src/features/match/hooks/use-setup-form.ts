@@ -3,6 +3,7 @@ import {
   createMatch,
   createParticipantsMatch,
   getMatch,
+  hasPlannedMatchWithOpponent,
   updateMatch,
   updateParticipantsMatch,
 } from "@/src/features/match/api/matches-api";
@@ -118,6 +119,15 @@ export const useSetupForm = () => {
   }, [matchId, opponentId, opponentUsername, form]);
 
   const handleCreateMatch = async (data: SetupMatchFormData) => {
+    if (data.opponentProfileId) {
+      const alreadyPlanned = await hasPlannedMatchWithOpponent(
+        data.opponentProfileId,
+      );
+      if (alreadyPlanned) {
+        throw new Error("PLANNED_MATCH_ALREADY_EXISTS");
+      }
+    }
+
     const matchInfo = mapSetupMatchInfo(data);
 
     const newMatchId = await createMatch({
@@ -176,9 +186,17 @@ export const useSetupForm = () => {
       }
       form.reset();
     } catch (err) {
+      const isDuplicatePlanned =
+        err instanceof Error &&
+        err.message.includes("PLANNED_MATCH_ALREADY_EXISTS");
+
       form.setError("root", {
         type: "manual",
-        message: matchId ? t("errors.updateMatch") : t("errors.createMatch"),
+        message: isDuplicatePlanned
+          ? t("errors.duplicatePlannedMatch")
+          : matchId
+            ? t("errors.updateMatch")
+            : t("errors.createMatch"),
       });
       console.log(err);
     }

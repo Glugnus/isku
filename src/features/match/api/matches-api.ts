@@ -80,26 +80,37 @@ export const updateParticipantGear = async (
 };
 
 export const deleteMatch = async (matchId: string) => {
-  const { error } = await supabase.from("matches").delete().eq("id", matchId);
+  const { error } = await supabase.rpc("delete_or_hide_match", {
+    p_match_id: matchId,
+  });
   if (error) throw new Error(error.message);
+};
+
+export const hasPlannedMatchWithOpponent = async (
+  opponentId: string,
+): Promise<boolean> => {
+  const { data, error } = await supabase.rpc(
+    "has_planned_match_with_opponent",
+    { p_opponent_id: opponentId },
+  );
+  if (error) throw new Error(error.message);
+  return Boolean(data);
 };
 
 export const getAllMatches = async (profileId: string) => {
   const { data: participations, error: partError } = await supabase
     .from("match_participants")
     .select("match_id")
-    .eq("profile_id", profileId);
+    .eq("profile_id", profileId)
+    .is("hidden_at", null);
 
   if (partError) throw new Error(partError.message);
 
   const matchIds = Array.from(
-    new Set((participations ?? []).map((p) => p.match_id))
+    new Set((participations ?? []).map((p) => p.match_id)),
   );
 
-  const filter =
-    matchIds.length > 0
-      ? `created_by.eq.${profileId},id.in.(${matchIds.join(",")})`
-      : `created_by.eq.${profileId}`;
+  if (matchIds.length === 0) return [];
 
   const { data, error } = await supabase
     .from("matches")
@@ -120,7 +131,7 @@ export const getAllMatches = async (profileId: string) => {
         )
       )`,
     )
-    .or(filter)
+    .in("id", matchIds)
     .order("scheduled_at", { ascending: true });
   if (error) throw new Error(error.message);
   return data;
