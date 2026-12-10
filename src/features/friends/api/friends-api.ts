@@ -157,7 +157,8 @@ export const getFriendProfileDetails = async (
       supabase
         .from("match_participants")
         .select("match_id, team")
-        .eq("profile_id", currentUserId),
+        .eq("profile_id", currentUserId)
+        .is("hidden_at", null),
       supabase
         .from("gear_setups")
         .select("id, name, gear_components(slot, name, thickness, unmounted_at)")
