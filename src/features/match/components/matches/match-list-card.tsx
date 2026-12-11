@@ -39,9 +39,11 @@ export default function MatchListCard({
   const { p1SetsWon, p2SetsWon } = calculateMatchScore(match.match_sets);
   const winner = getMatchWinner(p1SetsWon, p2SetsWon, match.format);
   const isProfileWinner = winner === teams.currentProfilePosition;
-  const isSharedMatch = match.match_participants.some(
-    (p) => p.profile_id !== null && p.profile_id !== profile?.id,
-  );
+  const isSharedCompletedMatch =
+    match.status !== "planned" &&
+    match.match_participants.some(
+      (p) => p.profile_id !== null && p.profile_id !== profile?.id,
+    );
 
   const handleDelete = async () => {
     setError(null);
@@ -153,7 +155,7 @@ export default function MatchListCard({
         onConfirm={handleDelete}
         title={t("matches.deleteModal.title")}
         message={
-          isSharedMatch
+          isSharedCompletedMatch
             ? t("matches.deleteModal.sharedMessage")
             : t("matches.deleteModal.message")
         }
