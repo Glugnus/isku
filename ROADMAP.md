@@ -74,7 +74,7 @@ Ce document retrace la vision produit, les jalons de développement et les persp
   - Répercussion de la rencontre dans l'historique et les statistiques des deux joueurs.
   - Pastille compteur in-app pour les demandes d'amis en attente.
   - Mise à niveau des règles de sécurité des données (**Row Level Security - RLS** sur Supabase).
-- [ ] **Sécurisation & Anti-abus des Matchs Partagés (V1.2.x)** :
+- [x] **Sécurisation & Anti-abus des Matchs Partagés (V1.2.x)** :
   - **Anti-spam de création** : Bloquer la création d'un nouveau match avec un adversaire Isku tant qu'un match `planned` existe déjà entre les deux joueurs.
   - **Suppression locale par compte (`hidden_at`)** : Masquer un match partagé uniquement sur le compte du joueur qui le supprime (sans impact sur l'historique ni les statistiques de l'adversaire), avec suppression physique uniquement si le match est contre un invité ou masqué par les deux joueurs.
   - **Durcissement RLS** : Remplacer les policies `Lecture` (`true`) par des policies filtrées sécurisées via fonctions `SECURITY DEFINER` (sans récursion) et restreindre les actions d'édition aux droits réels.
